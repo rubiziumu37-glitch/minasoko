@@ -1,5 +1,5 @@
 import {scenes,DESK,LONG,tapes,after,WEEK,days,judge,pages,tips} from './plot.js'
-import * as deck from './deck.js'
+import * as deck from './deck.js?2'
 const $=s=>document.querySelector(s),game=$('#game'),sheet=$('#sheet'),key='yunagi-three-1',END=scenes.length-1
 const fresh=()=>({page:-1,gone:[],leaf:0,tape:'hoso',knob:0,at:0,hint:0,done:false,loud:false})
 let st=fresh(),down=null,debounce=0

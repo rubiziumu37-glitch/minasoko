@@ -3,7 +3,7 @@
 let ctx,run=0,nodes=[],gains=[],from=0,began=0,long=0
 export let playing=null
 const cache={}
-const load=f=>cache[f]??=fetch('play/three/'+f+'.mp3').then(r=>{if(!r.ok)throw r.status;return r.arrayBuffer()}).then(b=>ctx.decodeAudioData(b)).catch(()=>{delete cache[f]})
+const load=f=>cache[f]??=fetch('play/three/'+f+'.mp3?2').then(r=>{if(!r.ok)throw r.status;return r.arrayBuffer()}).then(b=>ctx.decodeAudioData(b)).catch(()=>{delete cache[f]})
 const level=(i,k)=>i?1-.88*k:.1+1.4*k   // 0番が奥の音、1番が手前の声
 export const time=()=>playing?Math.min(from+(performance.now()-began)/1000,long):from
 export function knob(k){gains.forEach((g,i)=>g.gain.setTargetAtTime(level(i,k),ctx.currentTime,.04))}
