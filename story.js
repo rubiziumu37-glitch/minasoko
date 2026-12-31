@@ -50,17 +50,17 @@ function still(){
 function positions(){
  return '<figure class="sketch"><figcaption>調査手帳　／　撮影した位置</figcaption>'+
  '<div class="wall"><span>壁の時計</span></div>'+
- '<div class="person"><b>撮影した父</b><small>正面から一枚</small></div>'+
- '<div class="between"><i></i><b>みおと母</b><i></i></div>'+
- '<div class="person"><b>撮影した娘</b><small>後ろから六枚</small></div>'+
+ '<div class="person"><b>写真を撮った人</b><small>正面から一枚</small></div>'+
+ '<div class="between"><i></i><b>みおと千景</b><i></i></div>'+
+ '<div class="person"><b>その人の娘</b><small>後ろから六枚</small></div>'+
  '<span class="side">放送卓</span></figure>'
 }
 function desk(){
- return '<main class="desk">'+art(15)+bar()+'<section class="workspace"><div class="ask"><h2>母と手をつないでいたのは何時？</h2><p>父の写真と同じ瞬間を、後ろから撮った一枚を探そう。</p></div><div class="things">'+
- button('father',picture(-1)+'<span>父の写真・裏書</span>','object')+
+ return '<main class="desk">'+art(15)+bar()+'<section class="workspace"><div class="ask"><h2>母の手を握ったのは、何時？</h2><p>正面の写真と同じ瞬間を、<br>後ろから撮った一枚を探そう。</p></div><div class="things">'+
+ button('father',picture(-1)+'<span>写真と裏書</span>','object')+
  button('record',art(6,'thumb')+'<span>放送の控え</span>','object')+
  button('book','<b>調査手帳</b><span>位置と証言</span>','memo')+
- '</div><div class="album"><h3>カメラを借りた日　<span>撮影者の娘が残した六枚</span></h3>'+album(choice)+'</div><div class="consult">'+button('prev','会話に戻る')+button('hint','二人に聞く')+(done?button('solved','解決後へ'):choice>=0?button('offer',number(choice)+' を見せる','gold'):'')+'</div></section></main>'
+ '</div><div class="album"><h3>カメラを借りた日　<span>後ろから撮った六枚</span></h3>'+album(choice)+'</div><div class="consult">'+button('prev','会話に戻る')+button('hint','二人に聞く')+(done?button('solved','解決後へ'):choice>=0?button('offer',number(choice)+' を見せる','gold'):'')+'</div></section></main>'
 }
 const must=[6,13,17,22]
 function draw(n){
@@ -96,7 +96,7 @@ function dialog(who,s,face,buttons){
  modal(who,art(face,'portrait')+'<p>'+s+'</p><div class="answers">'+buttons+'</div>')
 }
 function offer(){
- dialog('みお','「お父さんと同じ瞬間に撮ったのは、この一枚ですか？」<div class="print">'+picture(choice)+'</div>',16,button('confirm','「はい、'+number(choice)+' 番です」','gold')+button('close','「もう少し調べます」'))
+ dialog('みお','「正面の写真と同じ瞬間に撮ったのは、この一枚ですか？」<div class="print">'+picture(choice)+'</div>',16,button('confirm','「はい、'+number(choice)+' 番です」','gold')+button('close','「もう少し調べます」'))
 }
 function talk(){
  const [who,s]=tips[hints-1]
@@ -118,10 +118,10 @@ function click(a){
  if(page===7)$('#voice').textContent=scenes[7][2]
  return sound()
  case 'close':return sheet.close()
- case 'father':case 'big':return modal('時計の前で　／　父の撮影','<div class="scrollpic">'+picture(-1)+'</div>'+button('zoom','拡大・縮小')+(past(page,12)?button('flip','裏返す','gold'):''),true)
+ case 'father':case 'big':return modal('時計の前で　／　正面の写真','<div class="scrollpic">'+picture(-1)+'</div>'+button('zoom','拡大・縮小')+(past(page,12)?button('flip','裏返す','gold'):''),true)
  case 'flip':return modal('写真の裏書',backside()+button('father','表に戻す','gold'))
  case 'record':return modal('町内放送の控え','<article class="record"><b>平成六年八月十七日</b><p>迷子のお知らせ　午後五時ちょうど<br>放送係　早瀬 千景</p><p>この日、子どもの名前を呼んだ放送はこの一度だけ。</p></article><audio controls src="play/rec.mp3"></audio><p>'+scenes[7][2]+'</p>')
- case 'book':return modal('調査手帳','<h3>母と手をつないでいたのは何時？</h3><p>正面の写真には時計が写っていない。反対側から同じ瞬間を撮った一枚を探し、そこに写る時計と放送の控えを比べる。</p>'+positions()+'<h3>撮影した娘の話</h3><p>「あの日はお父さんを六回撮ったんです。一度だけ、二人で『せーの』って。どれがその一枚だったかな」</p><h3>みおの話</h3><p>「放送で名前を呼ばれたとき、母の手を握っていたんです」</p><p>※ 六枚の番号は展示順。撮影順は不明。</p>'+button('close','写真を調べる','gold'))
+ case 'book':return modal('調査手帳','<h3>母の手を握ったのは、何時？</h3><p>正面の写真には時計が写っていない。反対側から同じ瞬間を撮った一枚を探し、そこに写る時計と放送の控えを比べる。</p>'+positions()+'<h3>写真を撮った人の、娘さんの話</h3><p>「あの日は、父のいる方へ六回シャッターを切ったんです。一度だけ、父と『せーの』って。どれがその一枚だったかな」</p><h3>みおの話</h3><p>「放送で名前を呼ばれたとき、母の手を握っていたんです」</p><p>※ 六枚の番号は展示順。撮影順は不明。</p>'+button('close','写真を調べる','gold'))
  case 'zoom':$('.scrollpic').classList.toggle('bigpic');return
  case 'hint':hints=Math.max(hints,1);save();return talk()
  case 'more':hints=Math.min(hints+1,3);save();return talk()

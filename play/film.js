@@ -1,20 +1,20 @@
 // 写真ごとの時計の位置、時刻、帯、水風船
 export const views = [
- [1013,228,0,'藤','輪'],[1096,226,1,'波','輪'],[1096,226,0,'波','星'],
- [1096,226,0,'波','輪'],[1096,226,1,'藤','星'],[963,222,0,'藤','星']
+ [1033,190,0,'藤','輪'],[1033,190,1,'波','輪'],[1033,190,0,'波','星'],
+ [1033,190,0,'波','輪'],[1033,190,1,'藤','星'],[1033,190,0,'藤','星']
 ]
 const no=i=>'0'+(i+1)
 export function picture(i,full=false){
  if(i<0)return '<span class="fPrint whole"><img draggable="false" src="play/film/father.webp" alt="母の帯に白い波。少年の左手の水風船に白い輪。右に放送卓。"></span>'
  const [x,y,early,obi,toy]=views[i]
- const alt='壁の時計は'+(early?'四時四十五分':'五時')+'。母親の帯は'+obi+'、男の子の'+(i===1?'右':'左')+'手の水風船は'+toy+'の模様。'+(full?'瓶の棚の下に白い弧。':'')
+ const alt='壁の時計は'+(early?'四時四十五分':'五時')+'。母親の帯は'+obi+'、男の子の'+(i===1?'右':'左')+'手の水風船は'+toy+'の模様。'+(full?'床に大きな白い弧。':'')
  // 文字盤の目盛りに重ねる長針と短針
  return '<span class="fPrint'+(full?' whole':'')+'"><img draggable="false" src="play/film/'+no(i)+'.webp" alt="'+alt+'">'+
- '<svg viewBox="0 0 1536 1024" aria-hidden="true"><g fill="#291910" transform="translate('+x+' '+y+')">'+
+ '<svg viewBox="0 0 1536 1024" aria-hidden="true"><g fill="#291910" transform="translate('+x+' '+y+') scale(.86)">'+
  '<path transform="rotate('+(early?-90:0)+')" d="M-3 7V-25L0 -47L3 -25V7Z"/>'+
  '<path transform="rotate('+(early?142.5:150)+')" d="M-4 6V-18L0 -34L4 -18V6Z"/><circle r="5"/><circle r="1.8" fill="#b88f51"/></g></svg></span>'
 }
-export const album=(picked=-1)=>'<div class="fGrid">'+views.map((_,i)=>'<button data-film="'+i+'" aria-label="娘の写真 '+no(i)+'" aria-pressed="'+(i===picked)+'">'+picture(i)+'<b>'+no(i)+(picked===i?'　選択中':'')+'</b></button>').join('')+'</div>'
+export const album=(picked=-1)=>'<div class="fGrid">'+views.map((_,i)=>'<button data-film="'+i+'" aria-label="後ろからの写真 '+no(i)+'" aria-pressed="'+(i===picked)+'">'+picture(i)+'<b>'+no(i)+(picked===i?'　選択中':'')+'</b></button>').join('')+'</div>'
 export const unmask=()=>'<button class="fFull" data-film="full">'+picture(3,true)+'<span>台紙から外した写真　／　拡大</span></button>'
 
 export function viewer(code,pick,compare=false){
@@ -25,7 +25,7 @@ export function viewer(code,pick,compare=false){
  box.setAttribute('aria-label','住民写真展')
  box.innerHTML='<div class="fShell"><div class="fBar"><strong aria-live="polite"></strong>'+btn('close','閉じる')+'</div><div class="fStage"></div><div class="fMenu">'+
  (full?'':'<div class="fPages">'+btn('prev','前へ')+views.map((_,j)=>btn(j,no(j))).join('')+btn('next','次へ')+'</div>')+
- '<div class="fTools">'+btn('zoom','拡大')+(full?'':btn('both','父の写真と並べる')+(pick?btn('pick','みおに見せる'):''))+'</div><div class="fTip"></div></div></div>'
+ '<div class="fTools">'+btn('zoom','拡大')+(full?'':btn('both','正面の写真と並べる')+(pick?btn('pick','みおに見せる'):''))+'</div><div class="fTip"></div></div></div>'
  const q=s=>box.querySelector(s),stage=q('.fStage'),key=n=>q('[data-id="'+n+'"]')
  function advance(n){i=(i+n+6)%6;draw()}
  function tip(){
@@ -40,14 +40,14 @@ export function viewer(code,pick,compare=false){
   tip()
  }
  function pane(n){
-  const label=n<0?'父の写真':'娘の写真 '+no(n)
+  const label=n<0?'正面の写真':'後ろからの写真 '+no(n)
   return '<div class="fPane" tabindex="0" role="button" aria-label="'+label+'を拡大・縮小"><div class="fMat">'+picture(n,full)+'</div></div>'
  }
  function draw(){
-  q('strong').textContent=full?'娘の写真　04　全体':'娘の写真　'+no(i)+' ／ 06'
+  q('strong').textContent=full?'後ろからの写真　04　全体':'後ろからの写真　'+no(i)+' ／ 06'
   if(!full){
    views.forEach((_,j)=>key(j).setAttribute('aria-pressed',String(i===j)))
-   key('both').textContent=both?'娘の写真だけ':'父の写真と並べる'
+   key('both').textContent=both?'後ろからの写真だけ':'正面の写真と並べる'
   }
   stage.classList.toggle('two',both)
   stage.innerHTML=(both?pane(-1):'')+pane(i)
