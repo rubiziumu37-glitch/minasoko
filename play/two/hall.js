@@ -1,30 +1,35 @@
 // 集会所の見取り図と、そこに立った時の見え方を描く。x は東へ、y は北へ、単位メートル。紙は南が上。
 export const DIRS=['北','東','南','西']
-const INK='#33302b',X=x=>490-x*21,Y=y=>70+y*20
-const line=(x1,y1,x2,y2,w=2,c=INK)=>'<path d="M'+x1+' '+y1+'L'+x2+' '+y2+'" stroke="'+c+'" stroke-width="'+w+'"/>'
-function windows(x,n){
- const w=30,g=n===5?12:22,st=70+(280-n*w-(n-1)*g)/2
- let s=line(x,70,x,350,7)
- for(let i=0;i<n;i++){const y=st+i*(w+g);s+='<rect x="'+(x-6)+'" y="'+y+'" width="12" height="'+w+'" fill="#efe6cd" stroke="'+INK+'" stroke-width="2"/>'}
+const INK='#33302b',S=17,T=5,WD=20,HT=14,X=x=>420-x*S,Y=y=>95+y*S,F='#e3d6b4',G='#fffdf2'
+// 壁に沿った位置 t と、床から外へ開いた高さ d を、紙の上の点に直す
+const on=(side,t,d)=>side==='北'?[X(t),Y(HT+d)]:side==='南'?[X(t),Y(-d)]:side==='東'?[X(WD+d),Y(t)]:[X(-d),Y(t)]
+const box=(side,a,b,lo,hi,f,w=1.6)=>'<path d="M'+[on(side,a,lo),on(side,b,lo),on(side,b,hi),on(side,a,hi)].map(q=>q.join(' ')).join('L')+'Z" fill="'+f+'" stroke="'+INK+'" stroke-width="'+w+'"/>'
+const rule=(p,q,w=1)=>'<path d="M'+p.join(' ')+'L'+q.join(' ')+'" stroke="'+INK+'" stroke-width="'+w+'"/>'
+function pane(side,a,b,lo,hi){return box(side,a,b,lo,hi,G,2)+rule(on(side,(a+b)/2,lo),on(side,(a+b)/2,hi),.7)+rule(on(side,a,(lo+hi)/2),on(side,b,(lo+hi)/2),.7)}
+function flap(side,kind,off){
+ const L=side==='北'||side==='南'?WD:HT;let s=box(side,0,L,0,T,F,2)
+ if(kind==='五'||kind==='三'){
+ const n=kind==='五'?5:3,w=1.75,g=n===5?.6:1.1,st=(L-n*w-(n-1)*g)/2
+ for(let i=0;i<n;i++)s+=pane(side,st+i*(w+g),st+i*(w+g)+w,2.9,4.5)
+ }else{
+ for(let i=0;i<8;i++)s+=pane(side,1.35+i*2.2,3.15+i*2.2,3.6,4.6)
+ if(kind==='板')for(let i=1;i<28;i++)s+=rule(on(side,i*L/28,0),on(side,i*L/28,3.1),.7)
+ else if(off)s+=box(side,1,L-1,0,2.6,'#a9c4a4',1.4)
+ else for(let i=0;i<8;i++)s+=pane(side,1+i*2.25,3.25+i*2.25,.08,2.6)
+ }
  return s
 }
-function panels(vertical,at,a,b,n,off){
- let s='';const k=(b-a)/n
- for(let i=0;i<n;i++){const d=at+(i%2?3:-3),p=a+i*k+2,q=a+(i+1)*k-2;s+=vertical?line(d,p,d,q,3):line(p,d,q,d,3)}
- return off?'<g opacity=".16">'+s+'</g>':s
-}
+function screen(x,off){let s='';for(let i=0;i<6;i++){const d=X(x)+(i%2?2.6:-2.6);s+=rule([d,Y(i*HT/6)+2],[d,Y((i+1)*HT/6)-2],3)}return off?'<g opacity=".13">'+s+'</g>':s}
 export function sketch(gone,dir,live=true){
- const mark=(k,x,y,what)=>live?'<g class="mark'+(gone.has(k)?' off':'')+'" data-k="'+k+'" role="button" tabindex="0" aria-pressed="'+gone.has(k)+'" aria-label="'+k+'、'+what+'を'+(gone.has(k)?'戻す':'外す')+'"><circle cx="'+x+'" cy="'+y+'" r="34" fill="transparent"/><circle cx="'+x+'" cy="'+y+'" r="19" fill="'+(gone.has(k)?'#efe6cd':'#a33b2a')+'" stroke="#a33b2a" stroke-width="2.5"/><text x="'+x+'" y="'+(y+1)+'" fill="'+(gone.has(k)?'#a33b2a':'#fff')+'">'+k+'</text></g>':''
- const px=X(3.3),py=Y(5.4),a={'北':90,'東':180,'南':-90,'西':0}[dir]
- const open=gone.has('い')&&gone.has('ろ')
- return '<svg class="plan" viewBox="0 0 560 400" role="group" aria-label="集会所の見取り図。南が上">'+
- '<rect x="'+X(20)+'" y="70" width="420" height="280" fill="#f7f0dc"/>'+
- line(X(20),70,X(0),70,7)+windows(X(0),5)+windows(X(20),3)+panels(false,350,X(20),X(0),8,gone.has('は'))+
- panels(true,X(6.7),70,350,6,gone.has('い'))+panels(true,X(13.3),70,350,6,gone.has('ろ'))+
- '<g font-size="18" fill="'+INK+'" text-anchor="middle" opacity="'+(open?.22:1)+'"><text x="'+X(3.3)+'" y="112">表の間</text><text x="'+X(10)+'" y="112">中の間</text><text x="'+X(16.7)+'" y="112">奥の間</text></g>'+
- '<g font-size="17" fill="#8a4a3c" text-anchor="middle"><text x="280" y="48">南</text><text x="280" y="388">北</text><text x="'+(X(20)-26)+'" y="215">東</text><text x="'+(X(0)+26)+'" y="215">西</text></g>'+
- (live||dir?'<g class="who"'+(live?' data-turn="1" role="button" tabindex="0" aria-label="撮った人。今は'+dir+'を向いている。押すと回る"':'')+'><circle cx="'+px+'" cy="'+py+'" r="44" fill="transparent"/><path transform="translate('+px+' '+py+') rotate('+a+')" d="M0 0L62 -34A72 72 0 0 1 62 34Z" fill="#1d5f74" opacity=".25"/><circle cx="'+px+'" cy="'+py+'" r="15" fill="#1d5f74"/><path transform="translate('+px+' '+py+') rotate('+a+')" d="M20 -7L33 0L20 7Z" fill="#1d5f74"/></g>':'')+
- '<g font-size="20" text-anchor="middle" dominant-baseline="central">'+mark('い',X(6.7),Y(10.5),'ふすま')+mark('ろ',X(13.3),Y(10.5),'障子')+mark('は',X(11),350,'ガラス戸')+'</g></svg>'
+ const mark=(k,x,y,what)=>live?'<g class="mark'+(gone.has(k)?' off':'')+'" data-k="'+k+'" role="button" tabindex="0" aria-pressed="'+gone.has(k)+'" aria-label="'+k+'、'+what+'を'+(gone.has(k)?'戻す':'外す')+'"><circle cx="'+x+'" cy="'+y+'" r="31" fill="transparent"/><circle cx="'+x+'" cy="'+y+'" r="17" fill="'+(gone.has(k)?'#efe6cd':'#a33b2a')+'" stroke="#a33b2a" stroke-width="2.5"/><text x="'+x+'" y="'+(y+1)+'" fill="'+(gone.has(k)?'#a33b2a':'#fff')+'">'+k+'</text></g>':''
+ const px=X(3.1),py=Y(6.2),a={'北':90,'東':180,'南':-90,'西':0}[dir],open=gone.has('い')&&gone.has('ろ')
+ return '<svg class="plan" viewBox="-34 -10 568 450" role="group" aria-label="集会所の見取り図。床のまわりに四つの壁を開いて描いてある。南が上">'+
+ '<rect x="'+X(WD)+'" y="'+Y(0)+'" width="'+WD*S+'" height="'+HT*S+'" fill="#f7f0dc" stroke="'+INK+'" stroke-width="3"/>'+
+ flap('南','板')+flap('北','戸',gone.has('は'))+flap('東','三')+flap('西','五')+screen(6.7,gone.has('い'))+screen(13.3,gone.has('ろ'))+
+ '<g font-size="16" fill="'+INK+'" text-anchor="middle" opacity="'+(open?.2:1)+'"><text x="'+X(3.3)+'" y="'+Y(1.9)+'">表の間</text><text x="'+X(10)+'" y="'+Y(1.9)+'">中の間</text><text x="'+X(16.7)+'" y="'+Y(1.9)+'">奥の間</text></g>'+
+ '<g font-size="15" fill="#8a4a3c" text-anchor="middle"><text x="250" y="5">南</text><text x="250" y="434">北</text><text x="-20" y="222">東</text><text x="520" y="222">西</text></g>'+
+ '<g class="who"'+(live?' data-turn="1" role="button" tabindex="0" aria-label="撮った人。今は'+dir+'を向いている。押すと回る"':'')+'><circle cx="'+px+'" cy="'+py+'" r="40" fill="transparent"/><path transform="translate('+px+' '+py+') rotate('+a+')" d="M0 0L52 -29A62 62 0 0 1 52 29Z" fill="#1d5f74" opacity=".25"/><circle cx="'+px+'" cy="'+py+'" r="14" fill="#1d5f74"/><path transform="translate('+px+' '+py+') rotate('+a+')" d="M18 -7L31 0L18 7Z" fill="#1d5f74"/></g>'+
+ '<g font-size="18" text-anchor="middle" dominant-baseline="central">'+mark('い',X(6.7),Y(11.2),'ふすま')+mark('ろ',X(13.3),Y(11.2),'障子')+mark('は',X(10),Y(HT+1.35),'ガラス戸')+'</g></svg>'
 }
 // 立った所から見える四つの面。仕切りが残っていれば、そこで止まる。
 export function face(gone,dir){
