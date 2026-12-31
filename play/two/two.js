@@ -59,7 +59,7 @@ function draw(n){
  st.page=n;down=null;save()
  const s=scenes[n]
  if(s.desk)game.innerHTML=desk()
- else if(s.end)game.innerHTML='<main class="cover end">'+art(0)+'<div class="ending">'+stamp+'<small>第二章　ないはずの祭り　了</small><h2>徳蔵さんは、ほんとうに<br>同意していたのか。</h2><p>第二章はここまでです。</p>'+button('deskagain','机を見直す','cta')+button('home','表紙へ','line')+'</div></main>'
+ else if(s.end)game.innerHTML='<main class="cover end">'+art(0)+'<div class="ending">'+stamp+'<small>第二章　ないはずの祭り　了</small><h2>徳蔵さんは、ほんとうに<br>同意していたのか。</h2><p>第二章　了</p>'+button('three','第三章へ','cta')+button('deskagain','机を見直す','line')+button('home','表紙へ','line')+'</div></main>'
  else{
  const item=s.still?still(s.still):''
  game.innerHTML='<main class="scene'+(item?' exhibit':'')+' two">'+art(s.art,'bg',s.alt)+bar()+(item?'<div class="still">'+item+'</div>':'')+
@@ -106,6 +106,7 @@ function click(a){
  case 'home':return cover()
  case 'menu':return modal('水底の迷子放送','<p>画面をタップ、または左へなぞると進み、右へなぞると戻ります。</p><p>進み具合はこのブラウザに保存します。</p>'+button('home','表紙に戻る','gold'))
  case 'volume':st.loud=!st.loud;save();$('.volume').outerHTML=volume();return sound()
+ case 'three':location.href='ch3.html';return
  case 'close':return sheet.close()
  case 'zoom':$('.scrollpic').classList.toggle('bigpic');return
  case 'bigphoto':return modal('後ろからの写真','<div class="scrollpic">'+picture(3,true)+'</div>'+button('zoom','拡大・縮小'),true)
