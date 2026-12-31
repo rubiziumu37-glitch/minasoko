@@ -70,7 +70,7 @@ function draw(n){
  page=n;stop();save();down=null
  let [id,name,line,op]=scenes[n]
  if(n===19)game.innerHTML=desk()
- else if(n===25)game.innerHTML='<main class="cover end">'+art(0)+'<div class="ending">'+stamp+'<small>第一章　シャッターの向こう側　了</small><h2>中止の記録と、この写真。<br>両方とも、本当だとしたら？</h2><p>第一章はここまでです。</p>'+button('desk','写真を見直す','cta')+button('home','表紙へ','line')+'</div></main>'
+ else if(n===25)game.innerHTML='<main class="cover end">'+art(0)+'<div class="ending">'+stamp+'<small>第一章　シャッターの向こう側　了</small><h2>中止の記録と、この写真。<br>両方とも、本当だとしたら？</h2><p>第一章　了</p>'+button('two','第二章へ','cta')+button('desk','写真を見直す','line')+button('home','表紙へ','line')+'</div></main>'
  else{
  const special=must.includes(n),item=still()
  const next=n===38?'机の写真を調べる':n===20?'時計と控えを比べる':n===24?'第一章を終える':'次へ'
@@ -129,6 +129,7 @@ function click(a){
  case 'confirm':if(choice===3){done=true;return draw(20)}
  return dialog('みお',reply(choice),11,button('compare','並べて見直す','gold')+button('close','机に戻る'))
  case 'compare':sheet.close();return showPhoto(choice,true)
+ case 'two':location.href='ch2.html';return
  case 'desk':return draw(19)
  case 'solved':return draw(20)
  case 'matched':return viewer(3,null,true)
