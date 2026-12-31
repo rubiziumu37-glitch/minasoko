@@ -8,7 +8,7 @@ try{st={...st,...JSON.parse(localStorage.getItem(key)||'{}')}}catch{}
 let last=st.page
 const save=()=>{try{localStorage.setItem(key,JSON.stringify(st))}catch{}}
 const button=(act,txt,cl='')=>'<button class="'+cl+'" data-act="'+act+'">'+txt+'</button>'
-const art=(n,cls='bg')=>'<picture class="'+cls+'"><source media="(orientation:portrait)" srcset="art/v'+n+'.webp"><img src="art/h'+n+'.webp" alt="" draggable="false"></picture>'
+const art=(n,cls='bg',alt='')=>'<picture class="'+cls+'"><source media="(orientation:portrait)" srcset="art/v'+n+'.webp"><img src="art/h'+n+'.webp" alt="'+alt+'" draggable="false"></picture>'
 const stamp='<span class="seal">夕凪<br>資料</span>'
 const volume=()=>button('volume','<i class="waves"><i></i><i></i><i></i><i></i><i></i></i><span>'+(st.loud?'音あり':'音なし')+'</span>','volume')
 const bar=()=>'<header>'+button('menu','<i class="bars"></i>メニュー')+volume()+'</header>'
@@ -23,8 +23,6 @@ const docs={
  nittei:'<article class="paper form"><h3>建物取りこわし日程</h3><small>平成六年　夕凪町役場</small><table><tr><td>中学校</td><td>校舎、屋内運動場</td><td>六月二十日</td></tr><tr><td>公民館</td><td>本館、ホール</td><td>七月十五日</td></tr><tr><td>小学校</td><td>校舎、屋内運動場</td><td>八月五日</td></tr><tr><td>駐在所</td><td></td><td>八月二十四日</td></tr><tr><td>町民集会所</td><td></td><td>八月三十一日</td></tr><tr><td>役場</td><td></td><td>九月三十日</td></tr></table></article>',
  kairan:'<article class="paper hand"><h3>回覧　夏祭りのお知らせ</h3><small>七月二十八日</small><p>一、店は、菓子、金魚、食堂のほか。</p><p>一、盆踊りの輪は、石灰で大きく描きます。ことしは、みんなで一つの輪になりましょう。</p><p>一、浴衣でどうぞ。</p></article>',
  log:'<article class="paper form"><h3>町民集会所　利用簿</h3><table><tr><th>日</th><td>八月十七日（水）</td></tr><tr><th>用件</th><td>のこりの建具、店の棚の引き取り</td></tr><tr><th>時間</th><td>午前九時から正午まで<br>→ 夕方まで延ばす</td></tr><tr><th>控え</th><td>運び出す前に、店の形に並べて見たいとの申し出。子ども大ぜい。湯、使う。</td></tr><tr><th>鍵</th><td><b class="maru">と</b></td></tr></table></article>',
- tag:'<article class="paper tag"><i></i><p>清水徳蔵<small>図面のため　冬に採寸</small></p></article>',
- tagback:'<article class="paper tag"><i></i><p></p></article>',
  news:'<article class="paper news"><small>夕凪新聞　　平成六年二月七日</small><h3>清水徳蔵さん死去</h3><p>三日早朝、川ぞいで倒れているのが見つかった。食堂を営み、移転する店のまとめ役だった。</p><h3>移転の同意書、六日に届く</h3><p>清水さん本人の判がある同意書を、六日、家族が役場へ届けた。</p></article>'
 }
 const img=k=>'<img class="sheetimg" src="play/two/'+papers[k].img+'.webp" alt="'+papers[k].alt+'" draggable="false">'
@@ -60,7 +58,7 @@ function draw(n){
  else if(s.end)game.innerHTML='<main class="cover end">'+art(0)+'<div class="ending">'+stamp+'<small>第二章　ないはずの祭り　了</small><h2>徳蔵さんは、ほんとうに<br>同意していたのか。</h2><p>第二章はここまでです。</p>'+button('deskagain','紙の束を見直す','cta')+button('home','表紙へ','line')+'</div></main>'
  else{
  const item=s.still?still(s.still):''
- game.innerHTML='<main class="scene'+(item?' exhibit':'')+' two">'+art(s.art)+bar()+(item?'<div class="still">'+item+'</div>':'')+
+ game.innerHTML='<main class="scene'+(item?' exhibit':'')+' two">'+art(s.art,'bg',s.alt)+bar()+(item?'<div class="still">'+item+'</div>':'')+
  '<footer><div class="speech"><strong>'+s.name+'</strong><p>'+s.line+'</p></div><div class="controls">'+button('prev',n?'戻る':'表紙')+button('next',s.act||(n===END-1?'第二章を終える':'次へ'),s.act?'gold':'next')+'</div></footer></main>'
  }
  window.scrollTo(0,0);sound()
