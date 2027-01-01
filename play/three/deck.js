@@ -23,7 +23,7 @@ export function hush(){want='';back.pause()}
 export let failed=false
 export const ready=()=>!!ctx&&ctx.state==='running'&&!failed
 const cache={}
-const load=f=>cache[f]??=fetch('play/three/'+f+'.mp3?3').then(r=>{if(!r.ok)throw r.status;return r.arrayBuffer()}).then(b=>new Promise((ok,ng)=>ctx.decodeAudioData(b,ok,ng))).then(b=>{failed=false;return b}).catch(()=>{failed=true;delete cache[f]})
+const load=f=>cache[f]??=fetch('play/three/'+f+'.mp3?5').then(r=>{if(!r.ok)throw r.status;return r.arrayBuffer()}).then(b=>new Promise((ok,ng)=>ctx.decodeAudioData(b,ok,ng))).then(b=>{failed=false;return b}).catch(()=>{failed=true;delete cache[f]})
 const level=(i,k)=>i?1-.88*k:.22+1.28*k   // 0番が奥の音、1番が手前の声
 export const time=()=>playing?Math.min(from+(performance.now()-began)/1000,long):from
 export function knob(k){gains.forEach((g,i)=>g.gain.setTargetAtTime(level(i,k),ctx.currentTime,.04))}

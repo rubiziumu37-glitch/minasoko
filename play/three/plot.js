@@ -30,7 +30,7 @@ export const DESK=scenes.findIndex(s=>s.desk)
 const oku=[[1.5,4.6,'豆腐屋のラッパ'],[5.2,6.8,'鉢を重ねる音'],[13.5,25,'下校の歌「ふるさと」']]
 export const LONG=36
 export const tapes={
- hoso:{name:'二月三日　放送用',files:['oku-hoso','koe'],lines:[...oku.map(x=>[...x,'奥']),[6.8,12,'「清水徳蔵さんが、移転に同意されました」','声']]},
+ hoso:{name:'二月三日　放送用',files:['oku-hoso','koe'],lines:[...oku.map(x=>[...x,'奥']),[11.7,13.5,'だれかの咳。短く、短く、長く','奥'],[6.8,11.7,'「清水徳蔵さんが、移転に同意されました」','声']]},
  ichi:{name:'一月　ためし録り',files:['oku-ichigatsu'],lines:[...oku,[25.6,34,'製材所のサイレン']].map(x=>[...x.slice(0,3),'奥'])}
 }
 // 解いた後に流れる続き
