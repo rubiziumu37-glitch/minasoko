@@ -1,5 +1,5 @@
 import {scenes,DESK,LONG,tapes,after,WEEK,days,judge,pages,tips} from './plot.js?6'
-import * as deck from './deck.js?5'
+import * as deck from './deck.js?6'
 import {docs,cassette} from '../papers.js'
 import {memo} from '../memo.js'
 const $=s=>document.querySelector(s),game=$('#game'),sheet=$('#sheet'),key='yunagi-three-1',END=scenes.length-1

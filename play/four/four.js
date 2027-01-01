@@ -1,6 +1,6 @@
 import {scenes,DESK,LONG,KNIFE,cells,koe,oku,places,box,split,said,judge1,judge2,people,roles,tips,stuck} from './plot.js?2'
 import {at,tall} from './mokei.js?3'
-import * as deck from '../three/deck.js?5'
+import * as deck from '../three/deck.js?6'
 import {docs,cassette} from '../papers.js'
 import {memo} from '../memo.js'
 import {picture} from '../film.js'
