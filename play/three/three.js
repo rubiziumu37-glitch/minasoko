@@ -1,5 +1,7 @@
-import {scenes,DESK,LONG,tapes,after,WEEK,days,judge,pages,tips} from './plot.js?5'
+import {scenes,DESK,LONG,tapes,after,WEEK,days,judge,pages,tips} from './plot.js?6'
 import * as deck from './deck.js?5'
+import {docs,cassette} from '../papers.js'
+import {memo} from '../memo.js'
 const $=s=>document.querySelector(s),game=$('#game'),sheet=$('#sheet'),key='yunagi-three-1',END=scenes.length-1
 const fresh=()=>({page:-1,gone:[],leaf:0,tape:'hoso',knob:0,at:0,hint:0,done:false,loud:false})
 let st=fresh(),down=null,debounce=0
@@ -13,23 +15,9 @@ const volume=()=>button('volume','<i class="waves"><i></i><i></i><i></i><i></i><
 const bar=()=>'<header>'+button('menu','<i class="bars"></i>メニュー')+volume()+'</header>'
 
 // 物の絵
-const reel=(x,on)=>'<g class="reel" style="transform-origin:'+x+'px 98px"><circle cx="'+x+'" cy="98" r="17" fill="#efe9dc"/><circle cx="'+x+'" cy="98" r="9" fill="#2b2724"/>'+[0,60,120,180,240,300].map(a=>'<rect x="'+(x-1.6)+'" y="86" width="3.2" height="6" fill="#2b2724" transform="rotate('+a+' '+x+' 98)"/>').join('')+'</g>'
-const cassette=(label,alt,cut)=>'<svg class="cassette" viewBox="0 0 300 '+(cut?262:192)+'" role="img" aria-label="'+alt+'">'+
- (cut?'<path d="M92 184C86 236 150 214 168 232S214 246 236 226" fill="none" stroke="#1c120d" stroke-width="9"/><path d="M92 184C86 236 150 214 168 232S214 246 236 226" fill="none" stroke="#7a5038" stroke-width="6.5"/><path d="M231 219l12 13" stroke="#efe6cd" stroke-width="1.6"/>':'')+
- '<rect x="4" y="4" width="292" height="184" rx="11" fill="#3b3633"/><rect x="4" y="4" width="292" height="184" rx="11" fill="none" stroke="#6b625b" stroke-width="2"/>'+
- '<rect x="20" y="17" width="260" height="122" rx="5" fill="#efe4c8"/><path d="M20 61H280" stroke="#a94b36" stroke-width="3"/><text x="150" y="49" text-anchor="middle" font-size="25" fill="#2f2a25">'+label+'</text>'+
- '<rect x="62" y="72" width="176" height="52" rx="26" fill="#4a423c"/><rect x="118" y="80" width="64" height="36" rx="3" fill="#1c1816"/><path d="M118 80h28a30 30 0 0 1 0 36h-28z" fill="#5a3b2a"/>'+reel(92)+reel(208)+
- '<path d="M62 188L74 150H226L238 188Z" fill="#2d2926" stroke="#6b625b" stroke-width="1.5"/><circle cx="98" cy="172" r="5" fill="#120f0e"/><circle cx="202" cy="172" r="5" fill="#120f0e"/>'+[[16,16],[284,16],[16,176],[284,176]].map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="4" fill="#8b8178"/>').join('')+'</svg>'
-const docs={
- news:'<article class="paper news"><small>夕凪新聞　　平成六年二月七日</small><h3>清水徳蔵さん死去</h3><p>三日早朝、川ぞいで倒れているのが見つかった。食堂を営み、移転する店のまとめ役だった。</p><h3>移転の同意書、六日に届く</h3><p>清水さん本人の判がある同意書を、六日、家族が役場へ届けた。</p></article>',
- tofu:'<article class="paper hand"><h3>とうふ　あぶらあげ　おから</h3><p>水曜と土曜の夕方、ラッパを鳴らしてまわります。</p><p>お鍋か、ボウルを持って、出てきてください。</p><p>寒い日は、湯どうふをどうぞ。</p></article>',
- shoku:'<article class="paper hand menu3"><h3>子ども　コロッケ一つ　十円</h3><p>宿題がおわった子は、もう一つ。</p><p class="sign">食堂　徳蔵</p></article>',
- gakko:'<article class="paper form"><h3>学校だより　一月</h3><small>夕凪小学校</small><p>下校の歌は、平日の四時に流しています。</p><p>いまの「ふるさと」は、二月四日まで。七日からは、六年生のつくった歌になります。どうぞ、耳をすませてください。</p></article>',
- seizai:'<article class="paper form"><h3>ごあいさつ</h3><small>平成六年一月　夕凪製材所</small><p>一月末で、仕事を終えます。五十二年のあいだ、ありがとうございました。</p><p>毎日のサイレンでは、ごめいわくをおかけしました。</p></article>',
- setsu:'<article class="paper hand"><h3>せつぶん　豆まき</h3><p>二月三日（木）　午後四時　神社にて</p><p>豆は、神社で用意します。おにの役を、ひとり、さがしています。</p></article>'
-}
 const hoso=()=>cassette('二月三日　放送用','カセットテープ。札に、二月三日、放送用、と書いてある'),ichi=()=>cassette('一月　ためし録り','カセットテープ。札に、一月、ためし録り、と書いてある')
 function still(k){
+ if(k==='memo')return memo(2)
  if(k==='cassette')return '<div class="obj">'+hoso()+'</div>'
  if(k==='both')return '<div class="obj two3">'+hoso()+ichi()+'</div>'
  if(k==='cut')return '<div class="obj">'+cassette('二月三日　放送用','カセットテープ。外へ出たテープの先が、ななめに切られている',true)+'</div>'
@@ -93,7 +81,7 @@ function draw(n){
  st.page=n;down=null;save();sound(n)
  const s=scenes[n]
  if(s.desk)game.innerHTML=desk()
- else if(s.end)game.innerHTML='<main class="cover end">'+art(0)+'<div class="ending">'+stamp+'<small>第三章　死者の署名　了</small><h2>四月。今度は、別の人が<br>「同意した」と放送された。</h2><p class="tail">本人は、そんな覚えはないと言った。</p>'+button('deskagain','机を見直す','cta')+button('home','表紙へ','line')+'</div></main>'
+ else if(s.end)game.innerHTML='<main class="cover end">'+art(0)+'<div class="ending">'+stamp+'<small>第三章　死者の署名　了</small><h2>四月。今度は、別の人が<br>「同意した」と放送された。</h2><p class="tail">本人は、そんな覚えはないと言った。</p>'+button('four','第四章へ','cta')+button('deskagain','机を見直す','line')+button('home','表紙へ','line')+'</div></main>'
  else{
   const item=s.still?still(s.still):''
   game.innerHTML='<main class="scene'+(item?' exhibit':'')+' two three">'+art(s.art)+bar()+(item?'<div class="still">'+item+'</div>':'')+
@@ -136,6 +124,7 @@ function click(a){
   if(scenes[st.page]?.tape==='koe')sound(st.page)
   else if(deck.playing==='after')deck.play('after',['tsuzuki'],after.long,deck.time(),1,st.loud)
   return}
+ case 'four':location.href='ch4.html';return
  case 'close':return sheet.close()
  case 'play':if(deck.playing){deck.stop();st.at=deck.time();save()}else startAt(st.tape,deck.time()>=LONG-.2?0:deck.time());return tick()
  case 'restore':st.gone=[];return recal('.day')

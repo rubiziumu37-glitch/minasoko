@@ -147,3 +147,6 @@ dialog{margin:auto;border:1px solid #92806777;max-height:94dvh;max-width:96vw;pa
 /* 二枚目の語りと、最後の問いの改行をそろえる */
 .scene.step27 .speech p{white-space:pre-line}
 @media(orientation:portrait){.ending h2{font-size:clamp(20px,6.1vw,40px);letter-spacing:.03em}}
+.kami{width:min(100%,460px);margin:auto;padding:clamp(14px,3vw,28px);background:#f6f0df;color:#33302b;box-shadow:0 7px 22px #0008;text-align:left;font:700 clamp(15px,1.35vw,19px)/1.9 var(--serif);transform:rotate(-.7deg)}.kami small{color:#6d5638;font-size:.82em}.kami p{margin:.1em 0}.kami s{color:#8d8271}.blank{display:inline-block;min-width:6.5em;border-bottom:2px solid #b03a2a;text-align:center;line-height:1.5}.faint{color:#8a6a5a}
+@media(max-height:620px),(orientation:landscape) and (max-height:560px){.kami{font-size:14px;line-height:1.7;padding:10px 16px}}
+.exhibit:has(.kami) .speech p{white-space:pre-line!important;word-break:auto-phrase}

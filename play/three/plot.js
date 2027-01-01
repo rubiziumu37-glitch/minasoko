@@ -22,6 +22,8 @@ export const scenes=[
  {art:17,name:'みお',line:'「……徳蔵おじさんだ。この咳。自分のお知らせを、聞いてたんだ」'},
  {art:15,name:'私',line:'そのすぐ後で、テープは切られていた。はさみの跡だ。',still:'cut'},
  {art:11,name:'みお',line:'「これを聞かせたら、疑いは晴れたのに。……文江おばさん、どうして隠したの」'},
+ {art:15,name:'私',line:'徳蔵さんの同意は、ほんとうだった。\nでも、八月に声を流した人は、まだ分からない。',still:'memo'},
+ {art:13,name:'小野寺',line:'「次は、四月です。……千景さんが、責められた放送です」'},
  {end:true}
 ]
 export const DESK=scenes.findIndex(s=>s.desk)

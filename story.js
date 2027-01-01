@@ -1,4 +1,5 @@
-import {flow,scenes,notes,tips,reply} from './play/plot.js'
+import {flow,scenes,notes,tips,reply} from './play/plot.js?6'
+import {memo} from './play/memo.js'
 import {album,picture,viewer} from './play/film.js'
 const $=s=>document.querySelector(s),game=$('#game'),sheet=$('#sheet'),audio=$('#track')
 const key='yunagi-lens-3'
@@ -41,6 +42,7 @@ const backside=()=>'<article class="reverse"><small>平成六年八月十七日�
 const father=()=>'<div class="print">'+picture(-1)+'</div>'
 function still(){
  if(page===14)return backside()
+ if(page===42)return memo(1)
  if(page===38)return positions()
  if(page===21)return '<div class="explain"><h2>時計の前で　／　八月十七日</h2><div>'+father()+'<button class="print" data-act="matched" aria-label="二枚を見比べる">'+picture(3)+'</button></div><p>白い波の帯と、男の子の左手にある<br>白い輪の水風船が一致する。</p><p class="times">写真の時計　午後五時<br>迷子の放送　午後五時</p></div>'
  if(page===23)return '<button class="print reveal" data-act="full">'+picture(3,true)+'<small>写真を拡大</small></button>'

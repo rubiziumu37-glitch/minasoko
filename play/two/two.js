@@ -1,6 +1,8 @@
-import {scenes,DESK,plans,pages,pivot,tips,judge} from './plot.js'
+import {scenes,DESK,plans,pages,pivot,tips,judge} from './plot.js?6'
 import {sketch,view,DIRS} from './hall.js'
 import {picture} from '../film.js'
+import {docs} from '../papers.js'
+import {memo} from '../memo.js'
 const $=s=>document.querySelector(s),game=$('#game'),sheet=$('#sheet'),audio=$('#track'),key='yunagi-two-2',END=scenes.length-1
 const fresh=()=>({page:-1,out:[],leaf:0,open:false,lab:false,gone:[],dir:'西',hints:[0,0,0],done:false,loud:false})
 let st=fresh(),down=null,debounce=0
@@ -18,19 +20,11 @@ function sound(){
  if(id){audio.src='play/'+id+'.mp3';audio.volume=.38;audio.play().catch(()=>{})}
 }
 // 紙の中身
-const docs={
- gogai:'<article class="paper news"><small>夕凪新聞　号外　　平成六年八月十六日</small><h3>夏祭り、開催中止</h3><p>台風の大雨で、会場の町民運動場が水につかった。あす十七日の夏祭りは、中止と決まった。</p><p>町として迎える、最後の夏祭りになるはずだった。</p></article>',
- nittei:'<article class="paper form"><h3>建物取りこわし日程</h3><small>平成六年　夕凪町役場</small><table class="days"><tr><td>中学校　体育館</td><td>六月二十日</td></tr><tr><td>公民館　ホール</td><td>七月十五日</td></tr><tr><td>小学校　体育館</td><td>八月五日</td></tr><tr><td>駐在所</td><td>八月二十四日</td></tr><tr><td>町民集会所</td><td>八月三十一日</td></tr><tr><td>役場</td><td>九月三十日</td></tr></table></article>',
- kairan:'<article class="paper hand"><h3>回覧　夏祭りのお知らせ</h3><small>七月二十八日</small><p>一、店は、菓子、金魚、食堂のほか。</p><p>一、盆踊りの輪は、石灰で大きく描きます。ことしは、みんなで一つの輪になりましょう。</p><p>一、浴衣でどうぞ。</p></article>',
- neko:'<article class="paper hand"><h3>ねこを さがしています</h3><p>なまえは しろ。みみの さきだけ くろいです。</p><p>ゆうがた、しょくどうの にわに よく きます。</p><p>ひっこしの日までに、みつけたいです。</p></article>',
- suido:'<article class="paper form"><h3>水道と電気を止める日</h3><small>夕凪町役場</small><p>八月三十一日　正午</p><p>井戸は、さいごの日まで使えます。</p></article>',
- log:'<article class="paper form"><h3>町民集会所　利用簿</h3><table><tr><th>日</th><td>八月十七日（水）</td></tr><tr><th>用件</th><td>のこりの建具、店の棚の引き取り</td></tr><tr><th>時間</th><td>午前九時から正午まで<br>→ 夕方まで延ばす</td></tr><tr><th>控え</th><td>運び出す前に、店の形に並べて見たいとの申し出。子ども大ぜい。湯、使う。</td></tr><tr><th>鍵</th><td><b class="maru">と</b></td></tr></table></article>',
- news:'<article class="paper news"><small>夕凪新聞　　平成六年二月七日</small><h3>清水徳蔵さん死去</h3><p>三日早朝、川ぞいで倒れているのが見つかった。食堂を営み、移転する店のまとめ役だった。</p><h3>移転の同意書、六日に届く</h3><p>清水さん本人の判がある同意書を、六日、家族が役場へ届けた。</p></article>'
-}
 const leaf=k=>pages.find(p=>p.k===k)
 const img=p=>'<img class="sheetimg" src="play/two/'+p.img+'.webp" alt="'+p.alt+'" draggable="false">'
 const cross='<svg class="cross" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M18 20Q50 48 84 82"/><path pathLength="1" d="M82 17Q52 50 17 84"/></svg>'
 function still(k){
+ if(k==='memo')return memo(2)
  if(k==='both')return '<div class="pair"><div class="print">'+picture(3,true)+'</div>'+docs.gogai.replace(/<p>.*<\/p>/,'')+'</div>'
  if(k==='photo')return '<button class="print" data-act="bigphoto">'+picture(3,true)+'</button>'
  if(k==='hall')return '<div class="paper hallpaper">'+sketch(new Set('いろ'),'東',false)+'</div>'
