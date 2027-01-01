@@ -1,5 +1,5 @@
 import {scenes,DESK,LONG,KNIFE,cells,koe,oku,places,box,split,said,judge1,judge2,people,roles,tips,stuck} from './plot.js?2'
-import {at,tall} from './mokei.js?2'
+import {at,tall} from './mokei.js?3'
 import * as deck from '../three/deck.js?5'
 import {docs,cassette} from '../papers.js'
 import {memo} from '../memo.js'
@@ -25,7 +25,7 @@ function map(on,pins=[]){
   return '<g class="tag'+(sel?' sel':ok?'':' dim')+'"'+(live?' data-place="'+k+'" role="button" tabindex="0" aria-pressed="'+sel+'" aria-label="'+n+'"':'')+'>'+(live?'<rect x="'+(x-Math.max(w/2,82))+'" y="'+(ty-8)+'" width="'+Math.max(w,164)+'" height="150" fill="transparent"/>':'')+
   '<path class="pole" d="M'+x+' '+(ty+h)+'V'+(y+4)+'"/><rect class="plate4" x="'+(x-w/2)+'" y="'+ty+'" width="'+w+'" height="'+h+'" rx="4"/><text x="'+x+'" y="'+(ty+41)+'">'+n+'</text></g>'}
  const pin=([k,t])=>{const [x,y]=at[k];return '<g class="pin4" transform="translate('+x+' '+(y-76)+')"><path d="M0 0C-44 -50 -38 -96 0 -96S44 -50 0 0Z"/><text y="-44">'+t+'</text></g>'}
- return '<figure class="mokei" style="--wide:'+(1000/tall).toFixed(3)+'"><img src="play/four/mokei.webp?2" alt="" draggable="false"><svg viewBox="0 0 1000 '+tall+'" role="group" aria-label="夕凪町の模型。川の北に、小学校、神社、その隣に製材所。川の南に、食堂、その前に庭、魚屋、菓子店、床屋、町民集会所、音響堂、その隣に井戸、早瀬家">'+Object.entries(places).map(tag).join('')+pins.map(pin).join('')+'</svg></figure>'
+ return '<figure class="mokei" style="--wide:'+(1000/tall).toFixed(3)+'"><img src="play/four/mokei.webp?3" alt="" draggable="false"><svg viewBox="0 0 1000 '+tall+'" role="group" aria-label="夕凪町の模型。川の北に、小学校、神社、その隣に製材所。川の南に、食堂、その前に庭、魚屋、菓子店、床屋、町民集会所、音響堂、その隣に井戸、早瀬家">'+Object.entries(places).map(tag).join('')+pins.map(pin).join('')+'</svg></figure>'
 }
 const slip=(t,sub,body)=>'<article class="paper form"><h3>'+t+'</h3><small>'+sub+'</small>'+body+'</article>'
 const row=(a,b)=>'<tr><th>'+a+'</th><td>'+b+'</td></tr>',ring=t=>'<b class="maru">'+t+'</b>'
