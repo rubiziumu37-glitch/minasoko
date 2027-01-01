@@ -1,7 +1,8 @@
-import {scenes,DESK,ana,shots,box5,drawers,nodes,near,TIMES,WHATS,judge1,judge2,judge3,tips,stuck} from './plot.js?5'
+import {scenes,DESK,ana,shots,drawers,nodes,near,TIMES,WHATS,judge1,judge2,judge3,tips,stuck} from './plot.js?5'
 import {at,tall} from './kawabe.js?2'
-import {box as box4,none} from '../four/plot.js?5'
-import {paper as paper4,slip,row,ring} from '../four/papers4.js?2'
+import {none} from '../four/plot.js?5'
+import {box,photo,paper,five,tegami} from './papers5.js?1'
+import {nidai,futatsu} from '../shiryo/okuri.js?1'
 import * as deck from '../three/deck.js?6'
 import {memo} from '../memo.js'
 import {bun,matome,goban,judge as hantei,nayami} from '../matome.js?2'
@@ -9,7 +10,7 @@ const $=s=>document.querySelector(s),game=$('#game'),sheet=$('#sheet'),key='yuna
 // 四章で開けた引き出しは、開いたまま始める
 const opened=()=>{try{return JSON.parse(localStorage.getItem('yunagi-four-2')||'{}').open||[]}catch{return []}}
 const fresh=()=>({page:-1,flip:{},why:{},path:['mae'],proof:{},time:{},what:{},ana:{},open:opened(),hint:{},done:0,loud:false})
-let st=fresh(),down=null,debounce=0,pick=null,tab=5,zoom=null
+let st=fresh(),down=null,debounce=0,pick=null,nara=null,tab=5,zoom=null
 try{st={...st,...JSON.parse(localStorage.getItem(key)||'{}')}}catch{}
 let last=st.page
 const save=()=>{try{localStorage.setItem(key,JSON.stringify(st))}catch{}}
@@ -21,22 +22,8 @@ const bar=()=>'<header>'+button('menu','<i class="bars"></i>メニュー')+volum
 const mine=()=>scenes[st.page]?.desk||0
 
 // 調査の箱。四章までの紙に、五章の紙を足す。[名前, 棚, 引き出し]
-const box={...box5,...Object.fromEntries(Object.entries(box4).filter(([k])=>k!=='fuda').map(([k,[n,c,,d]])=>[k,[n,d?6:c,d]])),fudan:['直した札',4]}
 const shown=k=>!box[k][2]||st.open.includes(box[k][2])
-const photo=(k,rev=false,cls='')=>'<span class="foto '+(rev?'rev ':'')+cls+'"><img src="play/five/asa-'+k+'.webp?2" alt="'+(k==='d'?'川の下の段に立つ徳蔵さんの後ろ姿。右の肩につぎ当て。九四年二月三日、六時十六分の焼きこみ':shots[k].alt[rev?1:0])+'" draggable="false"></span>'
 const when=k=>shots[k][st.flip[k]?'u':'t']
-const tegami='<article class="paper hand"><p>二月三日、朝。</p><p>三十年、通りに背を向けて、ここに立ってきた。店をしまう前に、いつもの景色を二枚。</p><p>三好さんに呼ばれて、外でもう一枚。</p><p>魚屋の大きな時計には、数字がない。</p><p class="sign">理髪　湯浅</p></article>'
-const five={
- uwasa:()=>'<article class="paper hand"><small>調査手帳　　町の聞き書き　小野寺</small><h3>二月三日の朝のこと</h3><p>前の晩、徳蔵さんと源一さんは、食堂でどなり合っていた。</p><p>床屋の湯浅さんの写真に、二人が写っていた。橋のほうへ歩く徳蔵さん。その後を、走る源一さん。</p><p>川の観測所の西野さんの写真に、下の段に立つ徳蔵さんが写っていた。</p></article>',
- sanmai:()=>'<div class="three5">'+['a','b','c'].map(k=>photo(k)).join('')+'</div>'+tegami,
- saku:()=>slip('工事のお知らせ','夕凪町役場　土木係　戸川','<p>二月三日（木）　午前六時から、六時半まで。</p><p>川べりの道を、二か所、柵で止めます。</p><p>一、食堂の裏と、魚屋の裏のあいだ。<br>二、下の段と、菓子店の裏のあいだ。</p>'),
- kansoku:()=>photo('d')+'<article class="paper hand"><small>夕凪川　観測所　　西野</small><p>水の高さを見るため、毎朝、同じ場所から写す。</p><p>二月三日。下の段に、食堂の徳蔵さん。一人だった。</p></article>',
- nohin:()=>slip('納品控え　二月三日（木）','魚屋　三好','<table>'+row('五時半','いわし、三箱。裏で受け取り')+row('六時五分','氷、四箱。表で受け取り。床屋の湯浅さんを呼んで、店先を一枚、撮ってもらう')+'</table><p class="rule4">川べりの柵は、六時から。役場の戸川さんより。からの台車は、店の中を通して、表へ返すこと。</p>'),
- kirikae2:()=>slip('放送　切りかえ簿','二月三日（木）','<table><tr><th>時刻</th><th>したこと</th><th>印</th></tr><tr><td>六時</td><td>朝のお知らせの線を、入れる</td><td>'+ring('げ')+'</td></tr><tr><td>六時二十分</td><td>切る</td><td>'+ring('ち')+'</td></tr></table><p class="rule4">きまり　線を入れた人は、切る人が来るまで、機械の前をはなれないこと。</p>'),
- fudan:()=>'<article class="plate"><small>展示　四十一</small><h3>四分間の放送</h3><p>平成六年四月十二日。会合のために、<b>小野寺　透</b>がつないだ声を、<b>黒澤澄江</b>が本物と思い、町へ流した。</p><p><b>早瀬千景</b>は、四分後に止めた。</p></article>',
- techo:()=>'<div class="techo"><small>手帳　　清水徳蔵</small><p>道が足りない</p></div>'
-}
-const paper=k=>five[k]?five[k]():paper4(k)
 
 // 川べりの模型。on なら、場所を押して線を引ける。
 function chizu(on,path=st.path){
@@ -98,8 +85,8 @@ const cap=()=>pick?.list==='why'?1:2
 const chosen=()=>pick?.list?(st[pick.list][pick.id]??=[]):[]
 function openBox(){
  const keys=Object.keys(box).filter(k=>box[k][1]===tab&&shown(k)),c=chosen()
- modal('調査の箱'+(pick?'　決め手を選ぶ':''),(pick?'<p class="picking">『'+pick.title+'』　'+(c.length?names(c):cap()===1?'一つ':'二つまで')+'</p>':'')+
- '<div class="tabs4">'+[5,1,2,3,4,6].map(n=>'<button data-tab="'+n+'" aria-pressed="'+(n===tab)+'">'+(n===6?'書庫':n===5?'新しい':' 一二三四'[n]+'章')+'</button>').join('')+'</div><div class="files">'+keys.map(k=>'<button data-open="'+k+'" class="'+(c.includes(k)?'in':'')+'">'+box[k][0]+'</button>').join('')+(tab===6?button('shoko',keys.length?'ほかの引き出しを開ける':'書庫の引き出しを開ける','more4'):'')+'</div>'+(pick?'<div class="answers">'+button('close','これでよい','gold')+'</div>':''),true)
+ modal('調査の箱'+(pick?'　決め手を選ぶ':''),(nara?'<p class="picking">『'+box[nara][0]+'』と、ならべる資料を選ぶ</p>':'')+(pick?'<p class="picking">『'+pick.title+'』　'+(c.length?names(c):cap()===1?'一つ':'二つまで')+'</p>':'')+
+ '<div class="tabs4">'+[5,1,2,3,4,6].map(n=>'<button data-tab="'+n+'" aria-pressed="'+(n===tab)+'">'+(n===6?'書庫':n===5?'新しい':' 一二三四'[n]+'章')+'</button>').join('')+'</div><div class="files">'+keys.map(k=>'<button data-open="'+k+'" class="'+(c.includes(k)?'in':'')+'">'+box[k][0]+'</button>').join('')+(tab===6?button('shoko',keys.length?'ほかの引き出しを開ける':'書庫の引き出しを開ける','more4'):'')+(pick||nara?'':button('nidai','もう一台で見る','more4 dai2'))+'</div>'+(pick?'<div class="answers">'+button('close','これでよい','gold')+'</div>':''),true)
 }
 const inside=n=>Object.keys(box).filter(k=>box[k][2]===n)
 function shoko(){
@@ -112,9 +99,11 @@ function hiku(n){
  modal(n+'の引き出し','<div class="files">'+k.map(x=>'<button data-open="'+x+'">'+box[x][0]+'</button>').join('')+'</div><div class="answers">'+button('shoko','書庫に戻る')+'</div>',true)
 }
 function openPaper(k){
+ if(nara&&nara!==k){const x=nara;nara=null;return modal(box[x][0]+'　と　'+box[k][0],futatsu(paper(x),paper(k))+'<div class="answers">'+button('box','箱に戻る')+button('close','机に戻る','gold')+'</div>',true)}
+ nara=null
  tab=box[k][1];if(k==='kirikae2'&&!st.open.includes(k)){st.open.push(k);save()}
  const c=chosen(),on=c.includes(k),full=!on&&c.length>=cap()&&cap()>1
- modal(box[k][0],'<div class="leaf4">'+paper(k)+'</div><div class="answers">'+(k==='kirikae'?button('mekuru','前のページをめくる','line5'):'')+button('box',pick?'箱に戻る':'箱を見る')+(tab===6?button('shoko','書庫を見る'):'')+(pick?button('take',on?'決め手から外す':full?'二つ選んである':'決め手にする','gold','data-k="'+k+'"'+(full?' disabled':'')):'')+'</div>',true)
+ modal(box[k][0],'<div class="leaf4">'+paper(k)+'</div><div class="answers">'+(k==='kirikae'?button('mekuru','前のページをめくる','line5'):'')+button('box',pick?'箱に戻る':'箱を見る')+(pick?'':button('narabe','もう一枚ならべる','','data-k="'+k+'"'))+(tab===6?button('shoko','書庫を見る'):'')+(pick?button('take',on?'決め手から外す':full?'二つ選んである':'決め手にする','gold','data-k="'+k+'"'+(full?' disabled':'')):'')+'</div>',true)
 }
 function big(k){
  zoom=k;modal(shots[k].name,'<div class="leaf4 big5">'+photo(k,st.flip[k])+'<p>'+when(k)[0]+'</p></div><div class="answers">'+button('flipbig','裏返す')+button('close','机に戻る','gold')+'</div>',true)
@@ -145,8 +134,10 @@ function click(a,b){
  case 'home':return cover()
  case 'menu':return modal('水底の迷子放送','<p>画面をタップ、または左へなぞると進み、右へなぞると戻ります。</p><p>進み具合はこのブラウザに保存します。</p>'+button('home','表紙に戻る','gold'))
  case 'volume':st.loud=!st.loud;save();$('.volume').outerHTML=volume();if(st.loud){deck.unlock();if(st.page===0||scenes[st.page]?.end)deck.scene('lake')}else deck.hush();return
- case 'close':pick=null;sheet.close();return redo()
+ case 'close':pick=nara=null;sheet.close();return redo()
  case 'box':return openBox()
+ case 'narabe':nara=b.dataset.k;return openBox()
+ case 'nidai':return modal('もう一台で見る',nidai(5,0,st.open)+'<div class="answers">'+button('box','箱に戻る','gold')+'</div>',true)
  case 'shoko':return shoko()
  case 'mekuru':return openPaper('kirikae2')
  case 'flipbig':return turn(zoom)
@@ -181,7 +172,7 @@ function handle(e){
  if(game.contains(e.target)&&!e.target.closest('header, .controls, .desk'))advance()
 }
 game.onclick=sheet.onclick=handle
-sheet.addEventListener('close',()=>{if(!sheet.open){pick=null;redo()}})
+sheet.addEventListener('close',()=>{if(!sheet.open){pick=nara=null;redo()}})
 game.onkeydown=e=>{if(e.target.closest?.('[data-node]')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();handle(e)}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)deck.hush()})
 game.onpointerdown=e=>{down=[e.clientX,e.clientY]}

@@ -1,12 +1,13 @@
 import {scenes,DESK,ana,LONG,KNIFE,cells,koe,oku,places,box,split,said,judge1,judge2,judgeD,DAYS,TIMES,truthD,drawers,none,people,roles,tips,stuck} from './plot.js?5'
 import {map,ring,paper} from './papers4.js?2'
+import {nidai,futatsu} from '../shiryo/okuri.js?1'
 import * as deck from '../three/deck.js?6'
 import {memo} from '../memo.js'
 import {bun,matome,goban,judge as hantei,nayami} from '../matome.js?2'
 import {picture} from '../film.js'
 const $=s=>document.querySelector(s),game=$('#game'),sheet=$('#sheet'),key='yunagi-four-2',END=scenes.length-1,FILES=['../four/oku2','../four/koe']
 const fresh=()=>({page:-1,cuts:[],place:{},why:{},who:{},proof:{},day:{},time:{},open:[],ana:{},knob:0,at:0,hint:{},done:0,loud:false})
-let st=fresh(),down=null,debounce=0,till=LONG,pick=null,tab=4
+let st=fresh(),down=null,debounce=0,till=LONG,pick=null,nara=null,tab=4
 try{st={...st,...JSON.parse(localStorage.getItem(key)||'{}')}}catch{}
 let last=st.page
 const save=()=>{try{localStorage.setItem(key,JSON.stringify(st))}catch{}}
@@ -110,8 +111,8 @@ const say=([who,s],btn=button('close','机に戻る','gold'))=>modal(who,art(FAC
 const chosen=()=>pick?(st[pick.list][pick.id]??=[]):[]
 function openBox(){
  const keys=Object.keys(box).filter(k=>box[k][1]===tab&&(box[k][2]||1)<=stage()&&(!box[k][3]||st.open.includes(box[k][3]))),c=chosen()
- modal('調査の箱'+(pick?'　決め手を選ぶ':''),(pick?'<p class="picking">『'+pick.title+'』　'+(c.length?names(c):'二つまで')+'</p>':'')+
- '<div class="tabs4">'+[4,1,2,3,5].map(n=>'<button data-tab="'+n+'" aria-pressed="'+(n===tab)+'">'+(n===5?'書庫':n===4?'新しい':'第'+' 一二三'[n]+'章')+'</button>').join('')+'</div><div class="files">'+keys.map(k=>'<button data-open="'+k+'" class="'+(c.includes(k)?'in':'')+'">'+box[k][0]+'</button>').join('')+(tab===5?button('shoko',keys.length?'ほかの引き出しを開ける':'書庫の引き出しを開ける','more4'):'')+'</div>'+(pick?'<div class="answers">'+button('close','これでよい','gold')+'</div>':''),true)
+ modal('調査の箱'+(pick?'　決め手を選ぶ':''),(nara?'<p class="picking">『'+box[nara][0]+'』と、ならべる資料を選ぶ</p>':'')+(pick?'<p class="picking">『'+pick.title+'』　'+(c.length?names(c):'二つまで')+'</p>':'')+
+ '<div class="tabs4">'+[4,1,2,3,5].map(n=>'<button data-tab="'+n+'" aria-pressed="'+(n===tab)+'">'+(n===5?'書庫':n===4?'新しい':'第'+' 一二三'[n]+'章')+'</button>').join('')+'</div><div class="files">'+keys.map(k=>'<button data-open="'+k+'" class="'+(c.includes(k)?'in':'')+'">'+box[k][0]+'</button>').join('')+(tab===5?button('shoko',keys.length?'ほかの引き出しを開ける':'書庫の引き出しを開ける','more4'):'')+(pick||nara?'':button('nidai','もう一台で見る','more4 dai2'))+'</div>'+(pick?'<div class="answers">'+button('close','これでよい','gold')+'</div>':''),true)
 }
 function shoko(){
  modal('書庫','<p class="ask4">小野寺「どなたの引き出しを、開けましょうか」</p><div class="hikis">'+drawers.map(n=>{const k=Object.keys(box).find(k=>box[k][3]===n),on=st.open.includes(n);return '<button data-hiki="'+n+'" class="'+(on?'on':'')+'" aria-label="'+n+'の引き出し'+(on?'。開けた':'')+'"><b>'+n+'</b>'+(on?'<small>'+(k?box[k][0]:'空')+'</small>':'')+'</button>'}).join('')+'</div>',true)
@@ -121,8 +122,10 @@ function hiku(n){
  return k?openPaper(k):say(none,button('shoko','書庫に戻る','gold')+button('close','机に戻る'))
 }
 function openPaper(k){
+ if(nara&&nara!==k){const x=nara;nara=null;return modal(box[x][0]+'　と　'+box[k][0],futatsu(paper(x),paper(k))+'<div class="answers">'+button('box','箱に戻る')+button('close','机に戻る','gold')+'</div>',true)}
+ nara=null
  tab=box[k][1];const c=chosen(),on=c.includes(k)
- modal(box[k][0],'<div class="leaf4">'+paper(k)+'</div><div class="answers">'+button('box',pick?'箱に戻る':'箱を見る')+(box[k][3]?button('shoko','書庫を見る'):'')+(pick?button('take',on?'決め手から外す':c.length>1?'二つ選んである':'決め手にする','gold','data-k="'+k+'"'+(!on&&c.length>1?' disabled':'')):'')+'</div>',true)
+ modal(box[k][0],'<div class="leaf4">'+paper(k)+'</div><div class="answers">'+button('box',pick?'箱に戻る':'箱を見る')+(pick?'':button('narabe','もう一枚ならべる','','data-k="'+k+'"'))+(box[k][3]?button('shoko','書庫を見る'):'')+(pick?button('take',on?'決め手から外す':c.length>1?'二つ選んである':'決め手にする','gold','data-k="'+k+'"'+(!on&&c.length>1?' disabled':'')):'')+'</div>',true)
 }
 function advance(){const s=scenes[st.page];if(s&&!s.desk&&!s.end&&!s.act)draw(st.page+1)}
 function begin(loud){st.loud=loud;save();if(loud)deck.unlock();if(last>0)return modal('初めから読む','<p>第四章の進み具合をリセットしますか？</p>'+button('fresh','初めから読む','gold'));draw(0)}
@@ -141,9 +144,11 @@ function click(a,b){
   if(mine()===1&&deck.playing)return startAt(deck.time())
   if(scenes[st.page]?.tape)sound(st.page)
   return
- case 'close':pick=null;sheet.close();return redo()
+ case 'close':pick=nara=null;sheet.close();return redo()
  case 'play':till=LONG;if(deck.playing){deck.stop();st.at=deck.time();save()}else startAt(deck.time()>=LONG-.2?0:deck.time());return tick()
  case 'box':return openBox()
+ case 'narabe':nara=b.dataset.k;return openBox()
+ case 'nidai':return modal('もう一台で見る',nidai(4,stage()===3?1:0,st.open)+'<div class="answers">'+button('box','箱に戻る','gold')+'</div>',true)
  case 'shoko':return shoko()
  case 'take':{const c=chosen(),k=b.dataset.k,i=c.indexOf(k);i<0?c.length<2&&c.push(k):c.splice(i,1);save();return openBox()}
  case 'offer':{
@@ -186,7 +191,7 @@ function handle(e){
  if(game.contains(e.target)&&!e.target.closest('header, .controls, .desk'))advance()
 }
 game.onclick=sheet.onclick=handle
-sheet.addEventListener('close',()=>{if(!sheet.open)pick=null;redo()})
+sheet.addEventListener('close',()=>{if(!sheet.open)pick=nara=null;redo()})
 sheet.onkeydown=e=>{const g=e.target.closest?.('[data-place]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();handle(e)}}
 game.oninput=e=>{
  if(e.target.id==='knob'){st.knob=+e.target.value;deck.knob(st.knob/100);save();tick()}

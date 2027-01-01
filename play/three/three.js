@@ -1,4 +1,5 @@
 import {scenes,DESK,MATO,ana,LONG,tapes,after,WEEK,days,judge,pages,tips} from './plot.js?7'
+import {nidai} from '../shiryo/okuri.js?1'
 import * as deck from './deck.js?6'
 import {docs,cassette} from '../papers.js?2'
 import {memo} from '../memo.js'
@@ -105,7 +106,7 @@ const FACE={みお:16,小野寺:13,私:15}
 const say=([who,s],btn=button('close','机に戻る','gold'))=>modal(who,art(FACE[who],'portrait')+'<p>'+s+'</p><div class="answers">'+btn+'</div>')
 function binder(n){
  st.leaf=(n+pages.length)%pages.length;save()
- modal('町の書類　'+(st.leaf+1)+' ／ '+pages.length,'<div class="leaf">'+docs[pages[st.leaf].k]+'</div><div class="answers turn">'+button('leafback','前へ')+button('tell','二人に見せる','gold')+button('leafnext','めくる')+'</div>',true)
+ modal('町の書類　'+(st.leaf+1)+' ／ '+pages.length,'<div class="leaf">'+docs[pages[st.leaf].k]+'</div><div class="answers turn">'+button('leafback','前へ')+button('tell','二人に見せる','gold')+button('leafnext','めくる')+'</div>'+'<div class="answers">'+button('nidai','もう一台で見る')+'</div>',true)
 }
 function recal(focus){save();$('#cal').innerHTML=calbox();if(focus)$(focus)?.focus({preventScroll:true})}
 function advance(){const s=scenes[st.page];if(s&&!s.desk&&!s.mato&&!s.end&&!s.act)draw(st.page+1)}
@@ -135,6 +136,7 @@ function click(a){
   const r=judge(left()[0].id)
   if(r)return say(r)
   st.done=true;return draw(DESK+1)}
+ case 'nidai':return modal('もう一台で見る',nidai(3,0,[])+'<div class="answers">'+button('binder','つづりに戻る','gold')+'</div>',true)
  case 'binder':return binder(st.leaf)
  case 'leafnext':return binder(st.leaf+1)
  case 'leafback':return binder(st.leaf-1)
