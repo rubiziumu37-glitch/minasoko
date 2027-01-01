@@ -1,11 +1,11 @@
-import {scenes,DESK,LONG,KNIFE,cells,koe,oku,places,box,split,said,judge1,judge2,people,roles,tips,stuck} from './plot.js?2'
+import {scenes,DESK,LONG,KNIFE,cells,koe,oku,places,box,split,said,judge1,judge2,people,roles,tips,stuck} from './plot.js?3'
 import {at,tall} from './mokei.js?3'
 import * as deck from '../three/deck.js?6'
 import {docs,cassette} from '../papers.js'
 import {memo} from '../memo.js'
 import {picture} from '../film.js'
 import {notes} from '../plot.js?6'
-const $=s=>document.querySelector(s),game=$('#game'),sheet=$('#sheet'),key='yunagi-four-1',END=scenes.length-1,FILES=['../four/oku','../four/koe']
+const $=s=>document.querySelector(s),game=$('#game'),sheet=$('#sheet'),key='yunagi-four-1',END=scenes.length-1,FILES=['../four/oku2','../four/koe']
 const fresh=()=>({page:-1,cuts:[],place:{},why:{},who:{},proof:{},knob:0,at:0,hint:{},done:0,loud:false})
 let st=fresh(),down=null,debounce=0,till=LONG,pick=null,tab=4
 try{st={...st,...JSON.parse(localStorage.getItem(key)||'{}')}}catch{}
