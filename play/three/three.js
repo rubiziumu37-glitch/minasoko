@@ -1,10 +1,11 @@
-import {scenes,DESK,LONG,tapes,after,WEEK,days,judge,pages,tips} from './plot.js?6'
+import {scenes,DESK,MATO,ana,LONG,tapes,after,WEEK,days,judge,pages,tips} from './plot.js?7'
 import * as deck from './deck.js?6'
 import {docs,cassette} from '../papers.js?2'
 import {memo} from '../memo.js'
+import {bun,matome,goban,judge as hantei,nayami} from '../matome.js?2'
 const $=s=>document.querySelector(s),game=$('#game'),sheet=$('#sheet'),key='yunagi-three-1',END=scenes.length-1
-const fresh=()=>({page:-1,gone:[],leaf:0,tape:'hoso',knob:0,at:0,hint:0,done:false,loud:false})
-let st=fresh(),down=null,debounce=0
+const fresh=()=>({page:-1,gone:[],leaf:0,tape:'hoso',knob:0,at:0,hint:0,done:false,ana:{},mh:{},mato:false,loud:false})
+let st=fresh(),down=null,debounce=0,blank=''
 try{st={...st,...JSON.parse(localStorage.getItem(key)||'{}')}}catch{}
 let last=st.page
 const save=()=>{try{localStorage.setItem(key,JSON.stringify(st))}catch{}}
@@ -75,12 +76,14 @@ function sound(n){
 }
 function draw(n){
  if(n<0||n>END)return n<0?cover():null
- if(n>DESK&&!st.done)return
+ if(n>DESK&&!st.done)n=DESK
+ if(n>MATO&&!st.mato)n=MATO
  if(sheet.open)sheet.close()
  if(scenes[st.page]?.desk)st.at=deck.time()
  st.page=n;down=null;save();sound(n)
  const s=scenes[n]
  if(s.desk)game.innerHTML=desk()
+ else if(s.mato)game.innerHTML='<main class="desk two three four">'+art(15)+bar()+matome(ana,st.ana,st.mato,button('binder','町の書類','boxbtn')+button('kiku','テープの札','boxbtn'))+'</main>'
  else if(s.end)game.innerHTML='<main class="cover end">'+art(0)+'<div class="ending">'+stamp+'<small>第三章　死者の署名　了</small><h2>四月。今度は、別の人が<br>「同意した」と放送された。</h2><p class="tail">本人は、そんな覚えはないと言った。</p>'+button('four','第四章へ','cta')+button('deskagain','机を見直す','line')+button('home','表紙へ','line')+'</div></main>'
  else{
   const item=s.still?still(s.still):''
@@ -105,7 +108,7 @@ function binder(n){
  modal('町の書類　'+(st.leaf+1)+' ／ '+pages.length,'<div class="leaf">'+docs[pages[st.leaf].k]+'</div><div class="answers turn">'+button('leafback','前へ')+button('tell','二人に見せる','gold')+button('leafnext','めくる')+'</div>',true)
 }
 function recal(focus){save();$('#cal').innerHTML=calbox();if(focus)$(focus)?.focus({preventScroll:true})}
-function advance(){const s=scenes[st.page];if(s&&!s.desk&&!s.end&&!s.act)draw(st.page+1)}
+function advance(){const s=scenes[st.page];if(s&&!s.desk&&!s.mato&&!s.end&&!s.act)draw(st.page+1)}
 function begin(loud){st.loud=loud;save();if(loud)deck.unlock();if(last>0)return modal('初めから読む','<p>第三章の進み具合をリセットしますか？</p>'+button('fresh','初めから読む','gold'));draw(0)}
 function click(a){
  switch(a){
@@ -138,6 +141,9 @@ function click(a){
  case 'tell':return say(pages[st.leaf].say,button('binder','つづりに戻る','gold')+button('close','机に戻る'))
  case 'hint':case 'more':st.hint=a==='more'?Math.min(st.hint+1,3):Math.max(st.hint,1);save();return say(tips[st.hint-1],button('close','机に戻る','gold')+(st.hint<3?button('more','もう少し聞く'):''))
  case 'solved':return draw(DESK+1)
+ case 'kiku':return modal('テープ','<div class="obj">'+hoso()+'</div><p>お知らせの後に、咳と、「うん。それでいい」。</p>'+button('close','机に戻る','gold'))
+ case 'mato':{const r=hantei(ana,st.ana);if(r)return say(r);st.mato=true;return draw(st.page+1)}
+ case 'mhint':case 'mmore':{const k=nayami(ana,st.ana),t=ana.tips[k];st.mh[k]=a==='mmore'?Math.min((st.mh[k]||1)+1,t.length):st.mh[k]||1;save();return say(t[st.mh[k]-1],button('close','机に戻る','gold')+(st.mh[k]<t.length?button('mmore','もう少し聞く'):''))}
  case 'deskagain':return draw(DESK)
  }
 }
@@ -146,7 +152,9 @@ function handle(e){
  if(st.loud&&st.page>=0)deck.unlock()
  const b=e.target.closest('button')
  if(b){
-  const {act,day,week,tape}=b.dataset
+  const {act,day,week,tape,goban:g}=b.dataset,k=b.dataset.ana
+  if(k){blank=k;return modal('空らん',goban(ana,k,st.ana[k]))}
+  if(g){st.ana[blank]=g;save();sheet.close();$('#ana').innerHTML=bun(ana,st.ana);return $('[data-ana="'+blank+'"]')?.focus({preventScroll:true})}
   if(day){st.gone=st.gone.includes(day)?st.gone.filter(x=>x!==day):[...st.gone,day];return recal('[data-day="'+day+'"]')}
   if(week){const ids=days.filter(d=>d.w===week).map(d=>d.id),all=ids.every(i=>st.gone.includes(i));st.gone=[...st.gone.filter(i=>!ids.includes(i)),...(all?[]:ids)];return recal('[data-week="'+week+'"]')}
   if(tape){
@@ -167,12 +175,12 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){if(deck.pl
 game.onpointerdown=e=>{down=[e.clientX,e.clientY]}
 game.onpointercancel=()=>down=null
 game.onpointerup=e=>{
- if(!down||st.page<0||scenes[st.page].desk)return
+ if(!down||st.page<0||scenes[st.page].desk||st.page===MATO)return
  const dx=e.clientX-down[0],dy=e.clientY-down[1];down=null
  if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.4){debounce=Date.now()+300;dx>0?draw(st.page-1):advance()}
 }
 document.addEventListener('keydown',e=>{
- if($('dialog[open]')||e.repeat||st.page<0||scenes[st.page].desk)return
+ if($('dialog[open]')||e.repeat||st.page<0||scenes[st.page].desk||st.page===MATO)return
  if(e.key==='ArrowLeft')draw(st.page-1)
  if(e.key==='ArrowRight')advance()
 })

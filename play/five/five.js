@@ -1,13 +1,14 @@
-import {scenes,DESK,shots,box5,drawers,nodes,near,TIMES,WHATS,judge1,judge2,judge3,tips,stuck} from './plot.js?4'
+import {scenes,DESK,ana,shots,box5,drawers,nodes,near,TIMES,WHATS,judge1,judge2,judge3,tips,stuck} from './plot.js?5'
 import {at,tall} from './kawabe.js?2'
-import {box as box4,none} from '../four/plot.js?4'
-import {paper as paper4,slip,row,ring} from '../four/papers4.js'
+import {box as box4,none} from '../four/plot.js?5'
+import {paper as paper4,slip,row,ring} from '../four/papers4.js?2'
 import * as deck from '../three/deck.js?6'
 import {memo} from '../memo.js'
+import {bun,matome,goban,judge as hantei,nayami} from '../matome.js?2'
 const $=s=>document.querySelector(s),game=$('#game'),sheet=$('#sheet'),key='yunagi-five-1',END=scenes.length-1
 // 四章で開けた引き出しは、開いたまま始める
 const opened=()=>{try{return JSON.parse(localStorage.getItem('yunagi-four-2')||'{}').open||[]}catch{return []}}
-const fresh=()=>({page:-1,flip:{},why:{},path:['mae'],proof:{},time:{},what:{},open:opened(),hint:{},done:0,loud:false})
+const fresh=()=>({page:-1,flip:{},why:{},path:['mae'],proof:{},time:{},what:{},ana:{},open:opened(),hint:{},done:0,loud:false})
 let st=fresh(),down=null,debounce=0,pick=null,tab=5,zoom=null
 try{st={...st,...JSON.parse(localStorage.getItem(key)||'{}')}}catch{}
 let last=st.page
@@ -65,14 +66,15 @@ function desk(n){
  '<div class="board'+(n===2?' yoko5':' solo')+'">'+(n===2?'<div id="chizu">'+chizu(true)+'</div>':'')+'<div class="rows r'+n+'" id="rows">'+list()+'</div></div>'+
  '<div class="tools4">'+button('box','調査の箱','boxbtn')+button('shoko','書庫','boxbtn')+button('offer','二人に話す','gold')+'</div><div class="consult">'+button('prev','会話に戻る')+button('hint','二人に聞く')+(st.done>=n?button('solved','解決後へ','gold'):'')+'</div></section></main>'
 }
-const redo=()=>{save();const r=$('#rows');if(r&&mine())r.innerHTML=list();const c=$('#chizu');if(c)c.innerHTML=chizu(true)}
+const redo=()=>{save();const r=$('#rows');if(r)r.innerHTML=list();const c=$('#chizu');if(c)c.innerHTML=chizu(true)}
 function draw(n){
  if(n<0||n>END)return n<0?cover():null
- if(DESK.some((d,i)=>n>d&&st.done<=i))return
+ const g=DESK.findIndex((d,i)=>n>d&&st.done<=i);if(g>=0)n=DESK[g]
  if(sheet.open)sheet.close()
  st.page=n;down=null;pick=null;save()
  const s=scenes[n];deck.stop(0);if(st.loud)deck.scene(n===0||s.end?'lake':'')
- if(s.desk)game.innerHTML=desk(s.desk)
+ if(s.desk===4)game.innerHTML='<main class="desk two three four five">'+art(15)+bar()+matome(ana,st.ana,st.done>=4,button('box','調査の箱','boxbtn')+button('shoko','書庫','boxbtn'))+'</main>'
+ else if(s.desk)game.innerHTML=desk(s.desk)
  else if(s.end)game.innerHTML='<main class="cover end">'+art(0)+'<div class="ending">'+stamp+'<small>第五章　追いかけた人　了</small><h2>一人で歩いた人は、<br>どの道を、<br>さがしていたのか。</h2><p>第五章　了</p>'+button('deskagain','机を見直す','cta')+button('home','表紙へ','line')+'</div></main>'
  else{
   const item=s.still?still(s.still):''
@@ -151,6 +153,8 @@ function click(a,b){
  case 'take':{const c=chosen(),k=b.dataset.k,i=c.indexOf(k);if(i>=0)c.splice(i,1);else if(cap()===1)c.splice(0,1,k);else if(c.length<2)c.push(k);save();return openBox()}
  case 'offer':{const n=mine(),r=[judge1,judge2,judge3][n-1](st);if(r)return say(r);st.done=Math.max(st.done,n);return draw(st.page+1)}
  case 'hint':case 'more':{const k=stuck(st,mine());st.hint[k]=a==='more'?Math.min((st.hint[k]||1)+1,3):st.hint[k]||1;save();return say(tips[k][st.hint[k]-1],button('close','机に戻る','gold')+(st.hint[k]<3?button('more','もう少し聞く'):''))}
+ case 'mato':{const r=hantei(ana,st.ana);if(r)return say(r);st.done=4;return draw(st.page+1)}
+ case 'mhint':case 'mmore':{const k=nayami(ana,st.ana),t=ana.tips[k];st.hint[k]=a==='mmore'?Math.min((st.hint[k]||1)+1,t.length):st.hint[k]||1;save();return say(t[st.hint[k]-1],button('close','机に戻る','gold')+(st.hint[k]<t.length?button('mmore','もう少し聞く'):''))}
  case 'deskagain':return draw(DESK[0])
  }
 }
@@ -166,6 +170,8 @@ function handle(e){
   if(d.why||d.proof){const id=d.why||d.proof;pick={list:d.why?'why':'proof',id,title:d.why?shots[id].name:id==='michi'?'通った道':WHATS[st.what[id]]||'この予定'};return openBox()}
   if(d.toki||d.nani){const D=d.toki?TIMES:WHATS,a=d.toki?'time':'what',id=d.toki||d.nani;pick={id,at:a};return modal(d.toki?'何時？':'何をする？','<div class="files">'+Object.entries(D).map(([k,n])=>'<button data-set5="'+k+'" class="'+(st[a][id]===k?'in':'')+'">'+n+'</button>').join('')+'</div>')}
   if(d.set5){st[pick.at][pick.id]=d.set5;pick=null;sheet.close();return redo()}
+  if(d.ana){pick={id:d.ana,ana:1};return modal('空らん',goban(ana,d.ana,st.ana[d.ana]))}
+  if(d.goban){const k=pick.id;st.ana[k]=d.goban;pick=null;save();sheet.close();$('#ana').innerHTML=bun(ana,st.ana);return $('[data-ana="'+k+'"]')?.focus({preventScroll:true})}
   if(d.hiki)return hiku(d.hiki)
   if(d.tab){tab=+d.tab;return openBox()}
   if(d.open)return openPaper(d.open)

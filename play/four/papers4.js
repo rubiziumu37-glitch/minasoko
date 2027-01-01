@@ -1,5 +1,5 @@
 // 四章の資料と町の模型。四章と五章が、同じ紙を見る。
-import {places} from './plot.js?4'
+import {places} from './plot.js?5'
 import {at,tall} from './mokei.js?3'
 import {docs,cassette} from '../papers.js?2'
 import {picture} from '../film.js'

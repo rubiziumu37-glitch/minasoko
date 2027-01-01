@@ -1,0 +1,8 @@
+.ana{width:100%;padding:16px 18px 18px;text-align:left}.ana small{display:block;text-align:center;font:600 13.5px var(--serif);color:#7c6a4c;margin-bottom:6px}
+.ana p{margin:0;padding:5px 0;font:600 17px/2.35 Klee,serif;color:#3a3026}.ana p+p{border-top:1px dashed #b79f7888}
+.ana button{display:inline;min-height:0;margin:0 2px;padding:6px 9px;border:0;border-bottom:3px solid #b03a2a;border-radius:3px 3px 0 0;background:#fffaf0;color:#a08b68;font:600 17px/1.5 Klee,serif;-webkit-box-decoration-break:clone;box-decoration-break:clone;cursor:pointer}.ana button.in{color:#a3321f}.ana b{color:#a3321f;border-bottom:2px solid #b03a2a;font-weight:600;padding:0 2px}
+.goban{grid-template-columns:1fr!important}.solo.ana5{width:min(100%,640px)!important;grid-template-columns:1fr!important}
+.still .ana{width:min(100%,520px);margin:auto}.still .ana p{line-height:1.75;font-size:16px}
+@media(max-width:365px){.ana{padding:10px 12px}.ana p{font-size:15.5px;line-height:2.25}.ana button{font-size:15.5px;padding:5px 6px}.still .ana p{font-size:14.5px;line-height:1.6;padding:3px 0}}
+@media(orientation:landscape) and (max-height:560px){.ana{padding:6px 16px}.ana p{font-size:15px;line-height:2.1;padding:2px 0}.ana button{font-size:15px;padding:4px 7px}.ana small{margin:0}.still .ana p{font-size:13.5px;line-height:1.55}.goban{grid-template-columns:1fr 1fr!important}}
+.ana span{white-space:nowrap}
