@@ -17,6 +17,6 @@ export const docs={
  tofu:'<article class="paper hand"><h3>とうふ　あぶらあげ　おから</h3><p>水曜と土曜の夕方、ラッパを鳴らしてまわります。</p><p>お鍋か、ボウルを持って、出てきてください。</p><p>寒い日は、湯どうふをどうぞ。</p></article>',
  shoku:'<article class="paper hand menu3"><h3>子ども　コロッケ一つ　十円</h3><p>宿題がおわった子は、もう一つ。</p><p class="sign">食堂　徳蔵</p></article>',
  gakko:'<article class="paper form"><h3>学校だより　一月</h3><small>夕凪小学校</small><p>下校の歌は、平日の四時に流しています。</p><p>いまの「ふるさと」は、二月四日まで。七日からは、六年生のつくった歌になります。どうぞ、耳をすませてください。</p></article>',
- seizai:'<article class="paper form"><h3>ごあいさつ</h3><small>平成六年一月　夕凪製材所</small><p>一月末で、仕事を終えます。五十二年のあいだ、ありがとうございました。</p><p>毎日のサイレンでは、ごめいわくをおかけしました。</p></article>',
- setsu:'<article class="paper hand"><h3>せつぶん　豆まき</h3><p>二月三日（木）　午後四時　神社にて</p><p>豆は、神社で用意します。おにの役を、ひとり、さがしています。</p></article>'
+ seizai:'<article class="paper form"><h3>ごあいさつ</h3><small>平成六年一月　夕凪製材所</small><p>一月末で、仕事を終えます。五十二年のあいだ、ありがとうございました。</p><p>毎日のサイレンでは、ごめいわくをおかけしました。</p><p class="sign">夕凪製材所　守田</p></article>',
+ setsu:'<article class="paper hand"><h3>せつぶん　豆まき</h3><p>二月三日（木）　午後四時　神社にて</p><p>豆は、神社で用意します。おにの役を、ひとり、さがしています。</p><p class="sign">世話役　宮下</p></article>'
 }

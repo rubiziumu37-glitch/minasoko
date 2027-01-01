@@ -1,7 +1,7 @@
 import {scenes,DESK,plans,pages,pivot,tips,judge} from './plot.js?6'
 import {sketch,view,DIRS} from './hall.js'
 import {picture} from '../film.js'
-import {docs} from '../papers.js'
+import {docs} from '../papers.js?2'
 import {memo} from '../memo.js'
 const $=s=>document.querySelector(s),game=$('#game'),sheet=$('#sheet'),audio=$('#track'),key='yunagi-two-2',END=scenes.length-1
 const fresh=()=>({page:-1,out:[],leaf:0,open:false,lab:false,gone:[],dir:'西',hints:[0,0,0],done:false,loud:false})
