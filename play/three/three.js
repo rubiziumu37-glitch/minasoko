@@ -83,7 +83,7 @@ function sound(n){
  if(s?.tape==='koe')deck.play('koe',tapes.hoso.files,13,6.3,0,st.loud)
  else if(s?.tape==='seki')deck.play('after',['tsuzuki'],after.long,0,1,st.loud)
  else if(s?.tape==='yoshi'){if(deck.playing!=='after'||deck.time()<after.yoshi-.5)deck.play('after',['tsuzuki'],after.long,after.yoshi,1,st.loud)}
- else{deck.stop(s?.desk?st.at:0);if(st.loud)deck.scene(n===0||s?.end?'lake':s?.still?'paper':'')}
+ else{deck.stop(s?.desk?st.at:0);if(st.loud)deck.scene(n===0||s?.end?'lake':'')}
 }
 function draw(n){
  if(n<0||n>END)return n<0?cover():null
