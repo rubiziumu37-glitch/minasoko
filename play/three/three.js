@@ -1,5 +1,5 @@
 import {scenes,DESK,LONG,tapes,after,WEEK,days,judge,pages,tips} from './plot.js'
-import * as deck from './deck.js?2'
+import * as deck from './deck.js?3'
 const $=s=>document.querySelector(s),game=$('#game'),sheet=$('#sheet'),key='yunagi-three-1',END=scenes.length-1
 const fresh=()=>({page:-1,gone:[],leaf:0,tape:'hoso',knob:0,at:0,hint:0,done:false,loud:false})
 let st=fresh(),down=null,debounce=0
@@ -46,7 +46,7 @@ const calbox=()=>calendar(st.gone,true)+'<div class="calfoot">'+verdict()+(st.go
 function desk(){
  return '<main class="desk two three">'+art(15)+bar()+'<section class="bench"><div class="ask"><h2>このテープは、いつ録られた？</h2><p>あるはずのない日を、暦から消していこう。</p></div>'+
  '<div class="board"><div class="machine"><div class="tabs">'+Object.entries(tapes).map(([k,t])=>'<button data-tape="'+k+'" aria-pressed="'+(k===st.tape)+'">'+t.name+'</button>').join('')+'</div>'+
- '<div class="cap" aria-live="polite"><p></p></div>'+
+ '<div class="cap" aria-live="polite"><p></p></div><small class="note3"></small>'+
  '<div class="run"><button class="playbtn" data-act="play"></button><input id="pos" type="range" min="0" max="'+LONG+'" step=".1" value="'+st.at+'" aria-label="テープの位置"></div>'+
  '<label class="knob"><span>手前の声</span><input id="knob" type="range" min="0" max="100" value="'+st.knob+'" aria-label="つまみ。右に回すと、奥の音が大きくなる"><span>奥の音</span></label></div>'+
  '<div class="right3"><div class="paper koyomi" id="cal">'+calbox()+'</div><button class="binder" data-act="binder"><i></i><span>町の書類<small>平成六年　冬</small></span></button></div></div>'+
@@ -64,6 +64,8 @@ function tick(){
   else if(koe)t='（声が、遠くなった）'
   else if(deck.playing)t='……'
   if(!deck.playing&&!t)t='再生を押して、つまみを回す'
+  const note=!st.loud?'いまは「音なし」。右上を押すと音が出ます':deck.playing&&now>1.5&&!deck.ready()?'音を出せません。ページを読み直してください':'',m=$('.note3')
+  if(m&&m.textContent!==note)m.textContent=note
   const p=$('.cap p'),b=$('.playbtn'),label=deck.playing?'とめる':'再生'
   if(p&&p.textContent!==t)p.textContent=t
   if(b&&b.textContent!==label){b.textContent=label;$('.machine').classList.toggle('on',!!deck.playing)}
@@ -81,7 +83,7 @@ function sound(n){
  if(s?.tape==='koe')deck.play('koe',tapes.hoso.files,13,6.3,0,st.loud)
  else if(s?.tape==='seki')deck.play('after',['tsuzuki'],after.long,0,1,st.loud)
  else if(s?.tape==='yoshi'){if(deck.playing!=='after'||deck.time()<after.yoshi-.5)deck.play('after',['tsuzuki'],after.long,after.yoshi,1,st.loud)}
- else deck.stop(s?.desk?st.at:0)
+ else{deck.stop(s?.desk?st.at:0);if(st.loud)deck.scene(n===0||s?.end?'lake':s?.still?'paper':'')}
 }
 function draw(n){
  if(n<0||n>END)return n<0?cover():null
@@ -100,7 +102,7 @@ function draw(n){
  window.scrollTo(0,0);tick()
 }
 function cover(){
- last=st.page;deck.stop(0);st.page=-1;if(sheet.open)sheet.close()
+ last=st.page;deck.stop(0);deck.hush();st.page=-1;if(sheet.open)sheet.close()
  game.innerHTML='<main class="cover two-cover">'+art(0)+'<header><div class="museum">'+stamp+'夕凪町郷土資料館</div>'+volume()+'</header><div class="mast"><div class="edition">水底の迷子放送</div><h1 class="h2">死者の<span>署名</span></h1><p>日付の合わない声が、一本だけ残っている。</p></div><div class="begin"><div>第三章</div>'+button('loudstart','音ありで始める','cta')+button('start','字幕だけで始める','line')+(last>=0?button('resume','続きから','line'):'')+'<small>この章は、音を聞く章です。字幕だけでも解けます。　<a href="ch2.html">第二章へ戻る</a></small></div></main>'
 }
 function modal(title,html,wide=false){
@@ -116,7 +118,7 @@ function binder(n){
 }
 function recal(focus){save();$('#cal').innerHTML=calbox();if(focus)$(focus)?.focus({preventScroll:true})}
 function advance(){const s=scenes[st.page];if(s&&!s.desk&&!s.end&&!s.act)draw(st.page+1)}
-function begin(loud){st.loud=loud;save();if(last>0)return modal('初めから読む','<p>第三章の進み具合をリセットしますか？</p>'+button('fresh','初めから読む','gold'));draw(0)}
+function begin(loud){st.loud=loud;save();if(loud)deck.unlock();if(last>0)return modal('初めから読む','<p>第三章の進み具合をリセットしますか？</p>'+button('fresh','初めから読む','gold'));draw(0)}
 function click(a){
  switch(a){
  case 'loudstart':return begin(true)
@@ -129,6 +131,7 @@ function click(a){
  case 'menu':return modal('水底の迷子放送','<p>画面をタップ、または左へなぞると進み、右へなぞると戻ります。</p><p>進み具合はこのブラウザに保存します。</p>'+button('home','表紙に戻る','gold'))
  case 'volume':{
   st.loud=!st.loud;save();$('.volume').outerHTML=volume()
+  st.loud?deck.unlock():deck.hush()
   if(scenes[st.page]?.desk&&deck.playing)return startAt(st.tape,deck.time())
   if(scenes[st.page]?.tape==='koe')sound(st.page)
   else if(deck.playing==='after')deck.play('after',['tsuzuki'],after.long,deck.time(),1,st.loud)
@@ -151,6 +154,7 @@ function click(a){
 }
 function handle(e){
  if(Date.now()<debounce)return
+ if(st.loud&&st.page>=0)deck.unlock()
  const b=e.target.closest('button')
  if(b){
   const {act,day,week,tape}=b.dataset
@@ -170,7 +174,7 @@ game.oninput=e=>{
  if(e.target.id==='knob'){st.knob=+e.target.value;deck.knob(st.knob/100);save();tick()}
  if(e.target.id==='pos'){const v=+e.target.value;deck.playing?startAt(st.tape,v):deck.stop(v);tick()}
 }
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&deck.playing)deck.stop()})
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(deck.playing)deck.stop();deck.hush()}})
 game.onpointerdown=e=>{down=[e.clientX,e.clientY]}
 game.onpointercancel=()=>down=null
 game.onpointerup=e=>{

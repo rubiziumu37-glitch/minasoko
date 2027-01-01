@@ -33,3 +33,4 @@
 @media(orientation:portrait){.right3{gap:10px}.koyomi{padding-block:2px}#cal .wk{min-height:38px}#cal .day{min-height:41px}.calfoot{min-height:46px}.cap{min-height:2.5em}}
 @media(orientation:landscape){.right3{display:contents}.board{grid-template-rows:auto auto;align-content:center}.machine{grid-area:1/1}.three .binder{grid-area:2/1;min-height:70px}.board .koyomi{grid-area:1/2/3/3}.two3{width:min(84vw,92dvh)}}
 @media(orientation:landscape) and (max-height:560px){.board{gap:8px 14px}.machine{padding:5px 10px}.tabs button{min-height:36px}.cap{min-height:1.7em;font-size:14px}#cal .wk,#cal .day{min-height:29px;font-size:14px}.calfoot{min-height:44px}.three .binder{min-height:44px}.koyomi{padding:2px 8px}.three .ask p{display:none}.solved{width:52vh}.obj{width:min(80vw,58dvh)}.two3{width:min(80vw,104dvh)}}
+.note3{display:block;text-align:center;font-size:12.5px;line-height:1.5;color:#e9cfa0}.note3:empty{display:none}
