@@ -1,7 +1,8 @@
-import {scenes,DESK,LONG,michi,JUN,KAN,IPPO,ana,koe,judge1,judge1b,tips,stuck} from './plot.js?1'
-import {box,paper,yoru,places,kabe} from './papers8.js?1'
+import {scenes,DESK,LONG,michi,JUN,KAN,IPPO,ana,koe,judge1,judge1b,tips,stuck} from './plot.js?2'
+import {box,paper,yoru,places,SETSUMEI} from './papers8.js?2'
+import {mizuumi} from './mizuumi.js?1'
 import {drawers} from '../five/plot.js?5'
-import {none} from '../four/plot.js?5'
+import {none} from '../four/plot.js?6'
 import {nidai,futatsu} from '../shiryo/okuri.js?2'
 import * as deck from '../three/deck.js?6'
 import {bun,matome,goban,judge as hantei,nayami} from '../matome.js?2'
@@ -14,7 +15,7 @@ try{st={...st,...JSON.parse(localStorage.getItem(key)||'{}')}}catch{}
 let last=st.page
 const save=()=>{try{localStorage.setItem(key,JSON.stringify(st))}catch{}}
 const button=(act,txt,cl='',more='')=>'<button class="'+cl+'" data-act="'+act+'" '+more+'>'+txt+'</button>'
-const ALT={25:'高台の町の、夕方の通り。両がわの店に、明かりがついている。通りの先に、湖の空',26:'音響堂の裏。のれんの奥に明かり。戸のわきに鈴と、腰かけに湯のみが二つ',27:'夜の湖。水の底に、明かりのついた町が見える'}
+const ALT={25:'高台の町の、夕方の通り。両がわの店に、明かりがついている。通りの先に、湖の空',26:'音響堂の裏。のれんの奥に明かり。戸のわきに鈴と、腰かけに湯のみが二つ',28:'夜の資料館。緑の壁に、額に入った祭りの写真と、説明の紙。上から、小さな明かりが照らしている。窓の外は夜の湖。台の上に、録音機と手紙',29:SETSUMEI,30:'明かりを消した資料館。窓の外で、湖の底が、あたたかく光っている'}
 const art=(n,cls='bg')=>'<picture class="'+cls+'"><source media="(orientation:portrait)" srcset="art/v'+n+'.webp"><img src="art/h'+n+'.webp" alt="'+(ALT[n]||'')+'" draggable="false"></picture>'
 const stamp='<span class="seal">夕凪<br>資料</span>'
 const volume=()=>button('volume','<i class="waves"><i></i><i></i><i></i><i></i><i></i></i><span>'+(st.loud?'音あり':'音なし')+'</span>','volume')
@@ -48,18 +49,20 @@ function draw(n){
  const g=DESK.findIndex((d,i)=>n>d&&st.done<=i);if(g>=0)n=DESK[g]
  if(sheet.open)sheet.close()
  st.page=n;down=null;pick=null;kiku='';save()
- const s=scenes[n],T=s.tape
+ const s=scenes[n],T=s.tape,mae=s.heya&&$('.heya8 .bg')?.cloneNode(true)
  if(T){till=T[2];if(!(deck.playing===T[0]&&deck.time()>=T[1]-.3&&deck.time()<T[2]))nagasu(T[0],T[1])}else{till=0;deck.stop(0)}
- if(st.loud&&!T)deck.scene(s.end||s.art===27?'lake':'')
+ if(st.loud&&!T)deck.scene(s.end||s.umi||s.heya===3?'lake':'')
  if(s.desk>1){const [c,a]=C();game.innerHTML='<main class="desk '+KURA+(s.desk===3?' koe8':'')+'">'+art(s.desk===3?26:15)+bar()+matome(c,a,st.done>=s.desk,button('box','調査の箱','boxbtn')+(s.desk===2?button('shoko','書庫','boxbtn'):button('moichido','もう一度、聞く','boxbtn')))+'</main>'}
  else if(s.desk)game.innerHTML=desk()
- else if(s.kabe)game.innerHTML='<main class="scene shitsu8 '+KURA+'">'+bar()+kabe()+'<footer><div class="controls">'+button('prev','戻る')+button('next','次へ','next')+'</div></footer></main>'
- else if(s.end)game.innerHTML='<main class="cover end owari8 '+KURA+'">'+art(27)+'<div class="ending">'+stamp+'<small>終章　お迎え　了</small><h2>水底の迷子放送</h2><p>地図に残らなかった町の暮らしを、<br>音で残す。</p><p class="kan8">完</p><div class="nara8">'+button('home','表紙へ','cta')+button('deskagain','机を見直す','line')+button('hajime','第一章へ','line')+'</div></div></main>'
+ else if(s.umi){game.innerHTML='<main class="scene umi8 '+KURA+'"><div class="bg" id="umi"></div>'+bar()+'<footer><div class="speech"><strong>&nbsp;</strong><p>'+s.line+'</p></div><div class="controls">'+button('prev','戻る')+button('next','終わりへ','next')+'</div></footer></main>';mizuumi($('#umi'))}
+ else if(s.end)game.innerHTML='<main class="cover end owari8 '+KURA+'"><div class="bg" id="umi"></div><div class="ending">'+stamp+'<small>終章　お迎え　了</small><h2>水底の迷子放送</h2><p>地図に残らなかった町の暮らしを、<br>音で残す。</p><p class="kan8">完</p><div class="nara8">'+button('home','表紙へ','cta')+button('deskagain','机を見直す','line')+button('hajime','第一章へ','line')+'</div></div></main>',mizuumi($('#umi'),{hajime:1.25})
  else{
-  const item=s.still?paper(s.still):'',full=s.art>22
-  game.innerHTML='<main class="scene'+(item?' exhibit':'')+(full?' ippai7':'')+' '+KURA+'">'+art(s.art)+bar()+(item?'<div class="still">'+item+'</div>':'')+
+  const item=s.still?paper(s.still):'',full=s.art>22,he=s.heya?' heya8 h'+s.heya:''
+  game.innerHTML='<main class="scene'+(item?' exhibit':'')+(full?' ippai7':'')+he+' '+KURA+'">'+art(s.art)+bar()+(item?'<div class="still">'+item+'</div>':'')+
   '<footer><div class="speech"><strong>'+(s.name||'&nbsp;')+'</strong><p>'+s.line+'</p></div><div class="controls">'+button('prev',n?'戻る':'表紙')+button('next',s.act||(n===END-1?'終わりへ':'次へ'),s.act?'gold':'next')+'</div></footer></main>'
  }
+ if(mae){mae.classList.add('mae8');$('.bg').after(mae);setTimeout(()=>mae.remove(),2600)}
+ if(s.heya||s.umi)for(const k of ['h','v'])for(const i of [28,29,30])if(matchMedia('(orientation:'+(k==='v'?'portrait':'landscape')+')').matches)new Image().src='art/'+k+i+'.webp'
  window.scrollTo(0,0)
 }
 function cover(){
@@ -113,7 +116,7 @@ function click(a,b){
  case 'volume':{
   st.loud=!st.loud;save();$('.volume').outerHTML=volume();const s=scenes[st.page],n=kiku?'michi':s?.tape?.[0]
   if(n&&deck.playing){st.loud?deck.unlock():deck.hush();return nagasu(n,deck.time())}
-  if(st.loud){deck.unlock();if(s?.end||s?.art===27)deck.scene('lake')}else deck.hush();return}
+  if(st.loud){deck.unlock();if(s?.end||s?.umi||s?.heya===3)deck.scene('lake')}else deck.hush();return}
  case 'close':pick=nara=null;sheet.close();return redo()
  case 'box':return openBox()
  case 'narabe':nara=b.dataset.k;return openBox()

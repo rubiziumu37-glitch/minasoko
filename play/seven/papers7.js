@@ -1,7 +1,7 @@
 // 七章の資料と、七章の調査の箱。七章と資料室が、同じ紙を見る。
 import {box7,oto,GOJI,OWARI,LONG} from './plot.js?1'
-import {box as box6,paper as paper6,six} from '../six/papers6.js?1'
-import {slip} from '../four/papers4.js?2'
+import {box as box6,paper as paper6,six} from '../six/papers6.js?2'
+import {slip} from '../four/papers4.js?3'
 import {cassette} from '../papers.js?2'
 import {memo} from '../memo.js'
 export const box={...box7,...box6}

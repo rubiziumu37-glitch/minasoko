@@ -1,11 +1,10 @@
 // 終章の資料と、終章の調査の箱。終章と資料室が、同じ紙を見る。
-import {box8,michi,JUN,KAN} from './plot.js?1'
+import {box8,michi,JUN,KAN} from './plot.js?2'
 import {at,tall} from './yoru.js?1'
 import {at as at6,tall as tall6} from '../six/atarashii.js?1'
-import {box as box7,paper as paper7,seven} from '../seven/papers7.js?1'
-import {slip} from '../four/papers4.js?2'
+import {box as box7,paper as paper7} from '../seven/papers7.js?2'
+import {slip} from '../four/papers4.js?3'
 import {cassette} from '../papers.js?2'
-import {picture} from '../film.js'
 export const box={...box8,...box7}
 // 夜の町。on で場所を押せる。pins は [場所, 番号]、aka は明かりのついた場所、zen で町じゅう、sen は道
 export const places={koutei:'小学校',hashi:'橋',jinja:'神社',seizai:'製材所',shoku:'食堂',niwa:'食堂の庭',uoya:'魚屋',kashi:'菓子店',toko:'床屋',shukai:'集会所',onkyo:'音響堂',ido:'井戸',ie:'早瀬家'}
@@ -33,6 +32,6 @@ export const eight={
  tomoru:()=>yoru({cls:'tomoru'}),
  narabe:()=>'<div class="narabe8"><div>'+yoru({zen:true,michi:true})+'<p>水の底の町</p></div><div>'+machi()+'<p>引っこし先の町</p></div></div>'
 }
-// 資料館の壁。写真と、書き上がった説明
-export const kabe=()=>'<div class="kabe8"><i class="hikari"></i><div class="gaku8"><span>'+picture(-1)+'</span></div>'+seven.kami8()+'</div>'
+// 資料館の壁の絵を、見えない人に伝える言葉。絵の中の紙と同じ（design/shiryokan.py）
+export const SETSUMEI='額に入った、五時の写真。となりに、書き上がった説明の紙。平成六年八月十七日、夕方五時。町民集会所にて。手をつないでいるのは、早瀬千景と、七歳のみお。放送の声は、前もって録った千景の声。その声を流したのは、黒澤源一。なぜなら、七歳のみおに、「お母さんを迎えに行きたい」と、頼まれたから。'
 export const paper=k=>eight[k]?eight[k]():paper7(k)

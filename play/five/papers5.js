@@ -1,7 +1,7 @@
 // 五章の資料と、五章の調査の箱。五章と資料室が、同じ紙を見る。
 import {shots,box5} from './plot.js?5'
-import {box as box4} from '../four/plot.js?5'
-import {paper as paper4,slip,row,ring} from '../four/papers4.js?2'
+import {box as box4} from '../four/plot.js?6'
+import {paper as paper4,slip,row,ring} from '../four/papers4.js?3'
 // 四章までの紙に、五章の紙を足す。[名前, 棚（6は書庫）, 引き出し]
 export const box={...box5,...Object.fromEntries(Object.entries(box4).filter(([k])=>k!=='fuda').map(([k,[n,c,,d]])=>[k,[n,d?6:c,d]])),fudan:['直した札',4]}
 export const photo=(k,rev=false,cls='')=>'<span class="foto '+(rev?'rev ':'')+cls+'"><img src="play/five/asa-'+k+'.webp?2" alt="'+(k==='d'?'川の下の段に立つ徳蔵さんの後ろ姿。右の肩につぎ当て。九四年二月三日、六時十六分の焼きこみ':shots[k].alt[rev?1:0])+'" draggable="false"></span>'

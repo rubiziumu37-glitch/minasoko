@@ -1,11 +1,11 @@
 // 資料室。資料だけを見るページ。ゲームと別の機械で開いても、同じ機械の別の窓で開いてもよい。
-import {box as box4,drawers as hiki4,none} from '../four/plot.js?5'
+import {box as box4,drawers as hiki4,none} from '../four/plot.js?6'
 import {drawers as hiki5,box5} from '../five/plot.js?5'
-import {box6} from '../six/plot.js?1'
+import {box6} from '../six/plot.js?2'
 import {box7} from '../seven/plot.js?1'
-import {box8} from '../eight/plot.js?1'
-import {box,paper} from '../eight/papers8.js?1'
-import {paper as paper4} from '../four/papers4.js?2'
+import {box8} from '../eight/plot.js?2'
+import {box,paper} from '../eight/papers8.js?2'
+import {paper as paper4} from '../four/papers4.js?3'
 import {modosu} from './okuri.js?2'
 const $=s=>document.querySelector(s),root=$('#shitsu'),key='yunagi-shiryo-1',KAN=['','一','二','三','四','五','六','七','終'],MAX=8
 let st={c:0,s:0,open:[],shiori:[],mita:[]},tab='',on=[],tasu=false

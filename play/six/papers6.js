@@ -1,7 +1,7 @@
 // 六章の資料と、六章の調査の箱。六章と資料室が、同じ紙を見る。
-import {box6} from './plot.js?1'
-import {box as box5,paper as paper5,five} from '../five/papers5.js?1'
-import {slip,row} from '../four/papers4.js?2'
+import {box6} from './plot.js?2'
+import {box as box5,paper as paper5,five} from '../five/papers5.js?2'
+import {slip,row} from '../four/papers4.js?3'
 import {picture} from '../film.js'
 export const box={...box6,...box5}
 // 引っこし先の図面。michi を渡すと、足りなかった道を赤で描き足す。

@@ -30,8 +30,10 @@ export const scenes=[
 {art:26,name:'私',line:'「……この声」',act:'だれの声？'},
 {desk:3},
 {art:26,name:'私',line:'「もしもし、お父さん。……うん、まだ夕凪。\nあの声、だれの声か、分かったよ」'},
-{kabe:true},
-{art:27,name:'',line:'私には、故郷がある。\n今日、その町を、歩いて帰った。'},
+{art:28,name:'',line:'その夜。\n夕凪町郷土資料館。',heya:1},
+{art:29,name:'',line:'',heya:2,act:'明かりを消す'},
+{art:30,name:'',line:'窓の外が、\nほのかに明るい。',heya:3},
+{umi:true,name:'',line:'私には、故郷がある。\n今日、その町を、歩いて帰った。'},
 {end:true}
 ]
 export const DESK=[1,2,3].map(n=>scenes.findIndex(s=>s.desk===n))

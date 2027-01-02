@@ -1,5 +1,5 @@
-import {scenes,DESK,ana,LONG,KNIFE,cells,koe,oku,places,box,split,said,judge1,judge2,judgeD,DAYS,TIMES,truthD,drawers,none,people,roles,tips,stuck} from './plot.js?5'
-import {map,ring,paper} from './papers4.js?2'
+import {scenes,DESK,ana,LONG,KNIFE,cells,koe,oku,places,box,split,said,judge1,judge2,judgeD,DAYS,TIMES,truthD,drawers,none,people,roles,tips,stuck} from './plot.js?6'
+import {map,ring,paper} from './papers4.js?3'
 import {nidai,futatsu} from '../shiryo/okuri.js?1'
 import * as deck from '../three/deck.js?6'
 import {memo} from '../memo.js'
