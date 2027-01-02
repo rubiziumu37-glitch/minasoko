@@ -1,10 +1,11 @@
 // 資料室。資料だけを見るページ。ゲームと別の機械で開いても、同じ機械の別の窓で開いてもよい。
 import {box as box4,drawers as hiki4,none} from '../four/plot.js?5'
 import {drawers as hiki5,box5} from '../five/plot.js?5'
-import {box,paper} from '../five/papers5.js?1'
+import {box6} from '../six/plot.js?1'
+import {box,paper} from '../six/papers6.js?1'
 import {paper as paper4} from '../four/papers4.js?2'
 import {modosu} from './okuri.js?1'
-const $=s=>document.querySelector(s),root=$('#shitsu'),key='yunagi-shiryo-1',KAN=['','一','二','三','四','五'],MAX=5
+const $=s=>document.querySelector(s),root=$('#shitsu'),key='yunagi-shiryo-1',KAN=['','一','二','三','四','五','六'],MAX=6
 let st={c:0,s:0,open:[],shiori:[],mita:[]},tab='',on=[],tasu=false
 const yomu=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch{return null}}
 const save=()=>{try{localStorage.setItem(key,JSON.stringify(st))}catch{}}
@@ -12,9 +13,9 @@ const fue=(a,b)=>[...new Set([...a,...b])]
 st={...st,...yomu(key)||{}}
 // 同じ機械のゲームの進み具合。どの章まで来たかは、始めたことのある、いちばん先の章。
 function ie(){
- const f=yomu('yunagi-five-1'),g=yomu('yunagi-four-2'),h=yomu('yunagi-three-1'),c=f?.page>0?5:g?.page>0?4:h?.page>0?3:0
+ const f=yomu('yunagi-five-1'),g=yomu('yunagi-four-2'),h=yomu('yunagi-three-1'),x=yomu('yunagi-six-1'),c=x?.page>0?6:f?.page>0?5:g?.page>0?4:h?.page>0?3:0
  if(!c)return false
- if(c>=st.c){if(c>st.c)st.s=0;st.c=c;if(c===4&&(g.done>1))st.s=1;st.open=fue(st.open,[...(g?.open||[]),...(c===5?f.open||[]:[])])}
+ if(c>=st.c){if(c>st.c)st.s=0;st.c=c;if(c===4&&(g.done>1))st.s=1;st.open=fue(st.open,[...(g?.open||[]),...(c>4?f?.open||[]:[]),...(c>5?[...x.open||[],'kirikae2']:[])])}
  save();return true
 }
 // QRコードの中身。先の章の物なら入れかえ、同じ章なら足す。
@@ -24,10 +25,10 @@ function todoku(){
  if(c>=st.c){if(c>st.c)st.s=0;st.c=c;if(q.get('s')==='1')st.s=1;st.open=fue(st.open,names)}
  save();return true
 }
-const atarashii=k=>k in box5||k==='fudan',hikis=()=>st.c<4?[]:st.c===4?hiki4:hiki5
+const atarashii=k=>k in box5||k==='fudan',saki=k=>k in box6?st.c<6:atarashii(k)&&st.c<5,hikis=()=>st.c<4?[]:st.c===4?hiki4:hiki5
 // いま見てよい資料か。先の章の物は出さない。
 function aru(k){
- if(st.c<5&&atarashii(k))return false
+ if(saki(k))return false
  const shelf=box[k]?.[1]??box4[k][1],d=box[k]?.[2]
  if(st.c===3)return shelf<=3&&k!=='tape3'
  if(k==='fuda')return st.c===4
@@ -38,16 +39,16 @@ const ALL=()=>[...Object.keys(box),'fuda'].filter(k=>k!=='fuda'||st.c===4).filte
 const name=k=>box[k]?.[0]??box4[k][0],tana=k=>k==='fuda'?4:box[k][1]
 const html=k=>k==='fuda'?paper4(k):paper(k)
 const button=(d,t,cl='',more='')=>'<button class="'+cl+'" '+d+' '+more+'>'+t+'</button>'
-const tabs=()=>[['','ぜんぶ'],...[1,2,3,4,5].filter(n=>n<=st.c).map(n=>[n,KAN[n]+'章']),...(st.c>3?[[6,'書庫']]:[]),['s','しおり']]
+const tabs=()=>[['','ぜんぶ'],...[1,2,3,4,5,7].filter(n=>n<=st.c||n===7&&st.c>5).map(n=>[n,KAN[n===7?6:n]+'章']),...(st.c>3?[[6,'書庫']]:[]),['s','しおり']]
 const list=()=>ALL().filter(k=>tab===''||(tab==='s'?st.shiori.includes(k):tana(k)===tab))
-const fuda=k=>'<div class="fuda'+(on.includes(k)?' on':'')+'"><button class="mise" data-miru="'+k+'" aria-label="'+name(k)+'を見る"><span class="mini four five" inert aria-hidden="true">'+html(k)+'</span><b>'+name(k)+'</b></button>'+button('data-shiori="'+k+'"','<svg viewBox="0 0 20 28" aria-hidden="true"><path d="M2 1h16v25l-8-7-8 7z"/></svg>','shiori'+(st.shiori.includes(k)?' tsuita':''),'aria-pressed="'+st.shiori.includes(k)+'" aria-label="'+name(k)+'のしおり"')+'</div>'
-const mado=k=>'<section class="mado"><div class="kubi"><strong>'+name(k)+'</strong>'+button('data-shiori="'+k+'"',st.shiori.includes(k)?'しおりを取る':'しおり')+(k==='kirikae'&&st.c>4?button('data-mae','前のページ'):'')+button('data-nuku="'+k+'"','しまう')+'</div><div class="inner two three four five"><div class="leaf4">'+html(k)+'</div></div></section>'
+const fuda=k=>'<div class="fuda'+(on.includes(k)?' on':'')+'"><button class="mise" data-miru="'+k+'" aria-label="'+name(k)+'を見る"><span class="mini four five six" inert aria-hidden="true">'+html(k)+'</span><b>'+name(k)+'</b></button>'+button('data-shiori="'+k+'"','<svg viewBox="0 0 20 28" aria-hidden="true"><path d="M2 1h16v25l-8-7-8 7z"/></svg>','shiori'+(st.shiori.includes(k)?' tsuita':''),'aria-pressed="'+st.shiori.includes(k)+'" aria-label="'+name(k)+'のしおり"')+'</div>'
+const mado=k=>'<section class="mado"><div class="kubi"><strong>'+name(k)+'</strong>'+button('data-shiori="'+k+'"',st.shiori.includes(k)?'しおりを取る':'しおり')+(k==='kirikae'&&st.c>4?button('data-mae','前のページ'):'')+button('data-nuku="'+k+'"','しまう')+'</div><div class="inner two three four five six"><div class="leaf4">'+html(k)+'</div></div></section>'
 function hikidashi(){
- return '<div class="inner hako5"><div class="hikis">'+hikis().map(n=>{const a=st.open.includes(n),c=Object.keys(box).filter(k=>box[k][2]===n&&!(st.c<5&&atarashii(k)));return '<button data-hiki="'+n+'" class="'+(a?'on':'')+'"><b>'+n+'</b>'+(a?'<small>'+(c.length>1?c.length+'枚':c.length?name(c[0]):'空')+'</small>':'')+'</button>'}).join('')+'</div></div>'
+ return '<div class="inner hako5"><div class="hikis">'+hikis().map(n=>{const a=st.open.includes(n),c=Object.keys(box).filter(k=>box[k][2]===n&&!saki(k));return '<button data-hiki="'+n+'" class="'+(a?'on':'')+'"><b>'+n+'</b>'+(a?'<small>'+(c.length>1?c.length+'枚':c.length?name(c[0]):'空')+'</small>':'')+'</button>'}).join('')+'</div></div>'
 }
 function draw(keep=true){
  const y=keep?scrollY:0
- if(!st.c){root.innerHTML='<div class="irori"><h1>資料室</h1><p>集めた資料だけを見る所です。</p><p>ゲームの「調査の箱」で「もう一台で見る」を押し、出てきた印をこの機械のカメラで読んでください。</p><p>または、いま遊んでいる章を選びます。</p><div class="erabu">'+[3,4,5].map(n=>button('data-sho="'+n+'"','第'+KAN[n]+'章')).join('')+'</div><a href="./">ゲームへ</a></div>';return}
+ if(!st.c){root.innerHTML='<div class="irori"><h1>資料室</h1><p>集めた資料だけを見る所です。</p><p>ゲームの「調査の箱」で「もう一台で見る」を押し、出てきた印をこの機械のカメラで読んでください。</p><p>または、いま遊んでいる章を選びます。</p><div class="erabu">'+[3,4,5,6].map(n=>button('data-sho="'+n+'"','第'+KAN[n]+'章')).join('')+'</div><a href="./">ゲームへ</a></div>';return}
  const L=list(),n=on.length
  document.body.classList.toggle('miteiru',n>0&&!tasu)
  root.innerHTML='<div class="tana"><div class="atama"><h1>資料室</h1><span>第'+KAN[st.c]+'章　'+ALL().length+'枚</span></div>'+
@@ -87,5 +88,5 @@ todoku()||ie()
 draw(false)
 addEventListener('hashchange',()=>{if(todoku())draw()})
 // 同じ機械の別の窓でゲームが進んだら、すぐ増える
-addEventListener('storage',e=>{if(/^yunagi-(three|four|five)/.test(e.key||'')){const n=ALL().length;ie();if(ALL().length!==n||!root.firstChild)draw()}})
+addEventListener('storage',e=>{if(/^yunagi-(three|four|five|six)/.test(e.key||'')){const n=ALL().length;ie();if(ALL().length!==n||!root.firstChild)draw()}})
 matchMedia('(min-width:900px)').onchange=()=>draw()

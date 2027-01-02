@@ -62,7 +62,7 @@ function draw(n){
  const s=scenes[n];deck.stop(0);if(st.loud)deck.scene(n===0||s.end?'lake':'')
  if(s.desk===4)game.innerHTML='<main class="desk two three four five">'+art(15)+bar()+matome(ana,st.ana,st.done>=4,button('box','調査の箱','boxbtn')+button('shoko','書庫','boxbtn'))+'</main>'
  else if(s.desk)game.innerHTML=desk(s.desk)
- else if(s.end)game.innerHTML='<main class="cover end">'+art(0)+'<div class="ending">'+stamp+'<small>第五章　追いかけた人　了</small><h2>一人で歩いた人は、<br>どの道を、<br>さがしていたのか。</h2><p>第五章　了</p>'+button('deskagain','机を見直す','cta')+button('home','表紙へ','line')+'</div></main>'
+ else if(s.end)game.innerHTML='<main class="cover end">'+art(0)+'<div class="ending">'+stamp+'<small>第五章　追いかけた人　了</small><h2>一人で歩いた人は、<br>どの道を、<br>さがしていたのか。</h2><p>第五章　了</p>'+button('six','第六章へ','cta')+button('deskagain','机を見直す','line')+button('home','表紙へ','line')+'</div></main>'
  else{
   const item=s.still?still(s.still):''
   game.innerHTML='<main class="scene'+(item?' exhibit':'')+' two three four five">'+art(s.art)+bar()+(item?'<div class="still">'+item+'</div>':'')+
@@ -146,6 +146,7 @@ function click(a,b){
  case 'hint':case 'more':{const k=stuck(st,mine());st.hint[k]=a==='more'?Math.min((st.hint[k]||1)+1,3):st.hint[k]||1;save();return say(tips[k][st.hint[k]-1],button('close','机に戻る','gold')+(st.hint[k]<3?button('more','もう少し聞く'):''))}
  case 'mato':{const r=hantei(ana,st.ana);if(r)return say(r);st.done=4;return draw(st.page+1)}
  case 'mhint':case 'mmore':{const k=nayami(ana,st.ana),t=ana.tips[k];st.hint[k]=a==='mmore'?Math.min((st.hint[k]||1)+1,t.length):st.hint[k]||1;save();return say(t[st.hint[k]-1],button('close','机に戻る','gold')+(st.hint[k]<t.length?button('mmore','もう少し聞く'):''))}
+ case 'six':location.href='ch6.html';return
  case 'deskagain':return draw(DESK[0])
  }
 }
