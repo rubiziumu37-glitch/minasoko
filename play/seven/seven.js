@@ -75,7 +75,7 @@ function draw(n){
  if(s.desk===4)game.innerHTML='<main class="desk '+KURA+'">'+art(15)+bar()+matome(ana,st.ana,st.done>=4,button('box','調査の箱','boxbtn')+button('shoko','書庫','boxbtn'))+'</main>'
  else if(s.desk===5)game.innerHTML=kasetto()
  else if(s.desk)game.innerHTML=desk(s.desk)
- else if(s.end)game.innerHTML='<main class="cover end">'+art(0)+'<div class="ending">'+stamp+'<small>第七章　五時まで　了</small><h2>「約束ね」から、<br>三十二年目の、<br>八月十七日。</h2><p>第七章　了</p>'+button('deskagain','机を見直す','cta')+button('home','表紙へ','line')+'</div></main>'
+ else if(s.end)game.innerHTML='<main class="cover end">'+art(0)+'<div class="ending">'+stamp+'<small>第七章　五時まで　了</small><h2>「約束ね」から、<br>三十二年目の、<br>八月十七日。</h2><p>第七章　了</p>'+button('eight','終章へ','cta')+button('deskagain','机を見直す','line')+button('home','表紙へ','line')+'</div></main>'
  else{
   const item=s.still?paper(s.still):'',full=s.art>22
   game.innerHTML='<main class="scene'+(item?' exhibit':'')+(full?' ippai7':'')+' '+KURA+'">'+art(s.art)+bar()+(item?'<div class="still">'+item+'</div>':'')+
@@ -151,6 +151,7 @@ function click(a,b){
  case 'hint':case 'more':{const k=stuck(st,mine());st.hint[k]=a==='more'?Math.min((st.hint[k]||1)+1,3):st.hint[k]||1;save();return say(tips[k][st.hint[k]-1],button('close',k==='ura'?'録音機に戻る':'机に戻る','gold')+(st.hint[k]<3?button('more','もう少し聞く'):''))}
  case 'mato':{const r=hantei(ana,st.ana);if(r)return say(r);st.done=Math.max(st.done,4);return draw(st.page+1)}
  case 'mhint':case 'mmore':{const k=nayami(ana,st.ana),t=ana.tips[k];st.hint[k]=a==='mmore'?Math.min((st.hint[k]||1)+1,t.length):st.hint[k]||1;save();return say(t[st.hint[k]-1],button('close','机に戻る','gold')+(st.hint[k]<t.length?button('mmore','もう少し聞く'):''))}
+ case 'eight':location.href='ch8.html';return
  case 'deskagain':return draw(DESK[0])
  }
 }
